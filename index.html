@@ -1,0 +1,2854 @@
+<!DOCTYPE html>
+<html lang="az" class="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OCP Java SE 21 — Chapter 9 Practice Exams</title>
+
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            navy: {
+              900: '#0F172A',
+              800: '#1E293B',
+              700: '#334155',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Base smooth transitions & scrollbars */
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Smooth accordion sliding using CSS Grid */
+    .accordion-content {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.28s cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+    .accordion-content.open {
+      grid-template-rows: 1fr;
+    }
+    .accordion-inner {
+      overflow: hidden;
+    }
+
+    /* Lightweight Java syntax highlighting */
+    .code-block {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.84rem;
+      line-height: 1.6;
+      tab-size: 3;
+    }
+    .tok-kw { color: #1D4ED8; font-weight: 500; }
+    .tok-type { color: #0F766E; }
+    .tok-str { color: #B45309; }
+    .tok-num { color: #7C3AED; }
+    .tok-com { color: #64748B; font-style: italic; }
+
+    .dark .tok-kw { color: #60A5FA; }
+    .dark .tok-type { color: #2DD4BF; }
+    .dark .tok-str { color: #FBBF24; }
+    .dark .tok-num { color: #C084FC; }
+    .dark .tok-com { color: #94A3B8; }
+
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar { width: 7px; height: 7px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 9999px; }
+    .dark ::-webkit-scrollbar-thumb { background: #334155; }
+  </style>
+</head>
+<body class="bg-[#F6F8FB] dark:bg-[#0B1120] text-slate-900 dark:text-slate-100 min-h-screen transition-colors duration-200">
+
+  <!-- Mobile Sidebar Backdrop -->
+  <div id="mobile-backdrop" onclick="toggleMobileSidebar(false)" class="fixed inset-0 bg-slate-900/40 backdrop-blur-[1px] z-30 hidden lg:hidden"></div>
+
+  <div class="flex min-h-screen">
+    <!-- LEFT SIDEBAR -->
+    <aside id="sidebar" class="fixed lg:sticky top-0 left-0 z-40 h-screen w-[240px] shrink-0 bg-white dark:bg-[#111827] border-r border-slate-200 dark:border-slate-800 flex flex-col justify-between transform -translate-x-full lg:translate-x-0 transition-transform duration-200">
+      <div>
+        <!-- Brand Header -->
+        <div class="px-5 py-6 flex items-center justify-between">
+          <button onclick="navigateTo('home')" class="flex items-center gap-3 text-left group">
+            <div class="w-9 h-9 rounded-xl bg-navy-900 dark:bg-blue-600 text-white flex items-center justify-center shadow-sm">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+            </div>
+            <div>
+              <div class="font-bold text-lg leading-tight tracking-tight text-slate-900 dark:text-white">OCP</div>
+              <div class="text-xs text-slate-500 dark:text-slate-400 font-medium">Practice Exams</div>
+            </div>
+          </button>
+          <button onclick="toggleMobileSidebar(false)" class="lg:hidden p-1.5 rounded-lg text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+          </button>
+        </div>
+
+        <!-- Navigation -->
+        <nav class="px-3 space-y-1 mt-1" id="sidebar-nav">
+          <button onclick="navigateTo('home')" data-nav="home" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-colors">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10.5L12 3l9 7.5M5.25 9.75V20.25h4.5v-5.25h4.5v5.25h4.5V9.75"/></svg>
+            <span>Ana Səhifə</span>
+          </button>
+          <button onclick="navigateTo('stats')" data-nav="stats" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-colors">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 013 19.875v-6.75zM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V8.625zM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V4.125z"/></svg>
+            <span>Statistika</span>
+          </button>
+          <button onclick="navigateTo('database')" data-nav="database" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-colors">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20.25 6.375c0 2.278-3.694 4.125-8.25 4.125S3.75 8.653 3.75 6.375m16.5 0c0-2.278-3.694-4.125-8.25-4.125S3.75 4.097 3.75 6.375m16.5 0v11.25c0 2.278-3.694 4.125-8.25 4.125s-8.25-1.847-8.25-4.125V6.375m16.5 0v3.75m-16.5-3.75v3.75m16.5 0v3.75C20.25 16.153 16.556 18 12 18s-8.25-1.847-8.25-4.125v-3.75m16.5 0c0 2.278-3.694 4.125-8.25 4.125s-8.25-1.847-8.25-4.125"/></svg>
+            <span>Sual Bazası</span>
+          </button>
+          <button onclick="navigateTo('settings')" data-nav="settings" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-colors">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+            <span>Parametrlər</span>
+          </button>
+          <button onclick="navigateTo('about')" data-nav="about" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-colors">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11.25 11.25l.041-.02a.75.75 0 011.063.852l-.708 2.836a.75.75 0 001.063.853l.041-.021M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9-3.75h.008v.008H12V8.25z"/></svg>
+            <span>Haqqında</span>
+          </button>
+        </nav>
+      </div>
+
+      <!-- Bottom Sidebar Footer Badge -->
+      <div class="p-4 border-t border-slate-100 dark:border-slate-800">
+        <div class="flex items-center gap-3 px-2 py-2 rounded-xl bg-slate-50 dark:bg-slate-800/60">
+          <div class="w-8 h-8 rounded-lg bg-slate-200/80 dark:bg-slate-700 flex items-center justify-center text-slate-700 dark:text-slate-200">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.26 10.147a60.436 60.436 0 00-.491 6.347A48.627 48.627 0 0112 20.904a48.627 48.627 0 018.232-4.41 60.46 60.46 0 00-.491-6.347m-15.482 0a50.57 50.57 0 00-2.658-.813A59.905 59.905 0 0112 3.493a59.902 59.902 0 0110.399 5.84c-.896.248-1.783.52-2.658.814m-15.482 0A50.697 50.697 0 0112 13.489a50.702 50.702 0 017.74-3.342"/></svg>
+          </div>
+          <div>
+            <div class="text-xs font-semibold text-slate-800 dark:text-slate-200">Java SE 21 (1Z0-830)</div>
+            <div class="text-[11px] text-slate-500 dark:text-slate-400">Chapter 9 Practice</div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT AREA -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <!-- Top Header Bar -->
+      <header class="sticky top-0 z-20 bg-[#F6F8FB]/90 dark:bg-[#0B1120]/90 backdrop-blur-md border-b border-slate-200/70 dark:border-slate-800/80 px-4 sm:px-8 py-4">
+        <div class="max-w-6xl mx-auto flex items-center justify-between gap-4">
+          <div class="flex items-center gap-3">
+            <button onclick="toggleMobileSidebar(true)" class="lg:hidden p-2 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5"/></svg>
+            </button>
+            <div>
+              <h1 class="text-xl sm:text-2xl font-bold tracking-tight text-slate-900 dark:text-white leading-tight">OCP Java SE 21</h1>
+              <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Real exam-style questions. <span class="text-slate-400 dark:text-slate-500">Learn. Practice. Succeed.</span></p>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2.5">
+            <!-- Scratchpad Toggle -->
+            <button onclick="toggleScratchpad()" class="inline-flex items-center gap-2 px-3 py-2 rounded-xl text-xs sm:text-sm font-medium bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:border-slate-300 dark:hover:border-slate-600 transition-colors shadow-sm">
+              <svg class="w-4 h-4 text-slate-500 dark:text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L10.582 16.07a4.5 4.5 0 01-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 011.13-1.897l8.932-8.931z"/></svg>
+              <span class="hidden sm:inline">Qaralama</span>
+            </button>
+
+            <!-- Theme Toggle -->
+            <button onclick="toggleTheme()" title="Tema dəyişdir" class="p-2 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:border-slate-300 dark:hover:border-slate-600 transition-colors shadow-sm">
+              <svg id="icon-sun" class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386l-1.591 1.591M21 12h-2.25m-.386 6.364l-1.591-1.591M12 18.75V21m-4.773-4.227l-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0z"/></svg>
+              <svg id="icon-moon" class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.718 9.718 0 0118 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 003 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 009.002-5.998z"/></svg>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <!-- Dynamic Page Container -->
+      <main id="app-main" class="flex-1 px-4 sm:px-8 py-6 pb-24 lg:pb-8 max-w-6xl w-full mx-auto">
+        <!-- Rendered by JS -->
+      </main>
+    </div>
+  </div>
+
+  <!-- MOBILE BOTTOM NAVIGATION BAR (< 1024px) -->
+  <nav class="lg:hidden fixed bottom-0 inset-x-0 z-30 bg-white/95 dark:bg-[#111827]/95 backdrop-blur-md border-t border-slate-200 dark:border-slate-800 px-2 py-1.5 flex items-center justify-around">
+    <button onclick="navigateTo('home')" data-mnav="home" class="mnav-btn flex flex-col items-center justify-center gap-0.5 min-w-[64px] py-1.5 rounded-xl text-[11px] font-medium">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10.5L12 3l9 7.5M5.25 9.75V20.25h4.5v-5.25h4.5v5.25h4.5V9.75"/></svg>
+      <span>Ana Səhifə</span>
+    </button>
+    <button onclick="navigateTo('stats')" data-mnav="stats" class="mnav-btn flex flex-col items-center justify-center gap-0.5 min-w-[64px] py-1.5 rounded-xl text-[11px] font-medium">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 013 19.875v-6.75zM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V8.625zM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V4.125z"/></svg>
+      <span>Statistika</span>
+    </button>
+    <button onclick="navigateTo('database')" data-mnav="database" class="mnav-btn flex flex-col items-center justify-center gap-0.5 min-w-[64px] py-1.5 rounded-xl text-[11px] font-medium">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20.25 6.375c0 2.278-3.694 4.125-8.25 4.125S3.75 8.653 3.75 6.375m16.5 0c0-2.278-3.694-4.125-8.25-4.125S3.75 4.097 3.75 6.375m16.5 0v11.25c0 2.278-3.694 4.125-8.25 4.125s-8.25-1.847-8.25-4.125V6.375"/></svg>
+      <span>Sual Bazası</span>
+    </button>
+    <button onclick="navigateTo('settings')" data-mnav="settings" class="mnav-btn flex flex-col items-center justify-center gap-0.5 min-w-[64px] py-1.5 rounded-xl text-[11px] font-medium">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+      <span>Parametrlər</span>
+    </button>
+  </nav>
+
+  <!-- SCRATCHPAD DRAWER -->
+  <div id="scratchpad-panel" class="fixed bottom-4 right-4 z-50 w-[340px] max-w-[calc(100vw-2rem)] bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-700 rounded-2xl shadow-xl hidden flex-col overflow-hidden">
+    <div class="px-4 py-3 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between bg-slate-50 dark:bg-slate-800/50">
+      <div class="flex items-center gap-2 text-sm font-semibold text-slate-800 dark:text-slate-100">
+        <svg class="w-4 h-4 text-blue-600 dark:text-blue-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L10.582 16.07a4.5 4.5 0 01-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 011.13-1.897l8.932-8.931z"/></svg>
+        <span>Qaralama (Scratchpad)</span>
+      </div>
+      <div class="flex items-center gap-1">
+        <button onclick="clearScratchpad()" class="text-xs px-2 py-1 rounded-lg text-slate-500 hover:bg-slate-200/70 dark:hover:bg-slate-700">Təmizlə</button>
+        <button onclick="toggleScratchpad()" class="p-1 rounded-lg text-slate-500 hover:bg-slate-200/70 dark:hover:bg-slate-700">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+    </div>
+    <textarea id="scratchpad-text" rows="7" placeholder="Dəyərləri, sıralamanı və ya qeydlərini bura yaz..." class="w-full p-3.5 text-sm font-mono bg-transparent text-slate-800 dark:text-slate-200 focus:outline-none resize-none"></textarea>
+  </div>
+
+  <!-- CUSTOM MODAL (Replaces alert/confirm) -->
+  <div id="custom-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/50 backdrop-blur-[2px]">
+    <div class="bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 rounded-2xl max-w-md w-full p-6 shadow-2xl">
+      <h3 id="modal-title" class="text-lg font-bold text-slate-900 dark:text-white"></h3>
+      <p id="modal-body" class="mt-2 text-sm text-slate-600 dark:text-slate-300 leading-relaxed"></p>
+      <div id="modal-actions" class="mt-6 flex items-center justify-end gap-2.5"></div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. LEVEL METADATA & 50 COMPLETE OCP JAVA SE 21 CHAPTER 9 QUESTIONS
+    // =========================================================================
+    const LEVELS = [
+      {
+        id: 1,
+        title: 'List, Factory Metodlar və Unmodifiable Views',
+        subtitle: 'ArrayList, LinkedList, List.of, Arrays.asList, List.copyOf, overloaded remove(), unboxing null',
+        tag: 'Collections Core'
+      },
+      {
+        id: 2,
+        title: 'Set, Queue, Deque və Bərabərlik',
+        subtitle: 'HashSet, LinkedHashSet, TreeSet, ArrayDeque (FIFO/LIFO), equals/hashCode, removeIf, Iterator',
+        tag: 'Sets & Deques'
+      },
+      {
+        id: 3,
+        title: 'Map API və Funksional Metodlar',
+        subtitle: 'HashMap, LinkedHashMap, TreeMap, merge(), putIfAbsent(), replaceAll(), entrySet(), forEach()',
+        tag: 'Map Operations'
+      },
+      {
+        id: 4,
+        title: 'Comparable, Comparator, Sorting və Sequenced Collections',
+        subtitle: 'Comparable vs Comparator, binarySearch, TreeSet ClassCastException, Java 21 Sequenced API',
+        tag: 'Sorting & Java 21'
+      },
+      {
+        id: 5,
+        title: 'Generics, Type Erasure və Wildcards',
+        subtitle: 'Generic methods/records, shadowing, Type Erasure, covariant returns, ?, ? extends, ? super, <>',
+        tag: 'Generics Mastery'
+      }
+    ];
+
+    const QUESTIONS = [
+      // ===================== LEVEL 1 (1..10) =====================
+      {
+        id: 1, level: 1, multi: true,
+        prompt: 'Given the following code snippet, which statements are true? (Choose all that apply.)',
+        code: `String[] arr = {"a", "b", "c"};
+List<String> list1 = Arrays.asList(arr);
+List<String> list2 = List.of(arr);
+List<String> list3 = Collections.unmodifiableList(list1);
+arr[0] = "z";`,
+        options: [
+          'list1.set(1, "y") compiles and updates arr[1] to "y".',
+          'list2.get(0) returns "z".',
+          'list3.get(0) returns "z".',
+          'list1.add("d") does not compile.',
+          'list3.set(1, "y") compiles and throws an exception at runtime.',
+          'list2.remove(0) does not compile.'
+        ],
+        correct: [0, 2, 4],
+        explanation: 'Arrays.asList(arr) massivə bağlı (backed) sabit ölçülü siyahı yaradır: elementləri set() ilə dəyişmək olur, amma add()/remove() runtime-da UnsupportedOperationException atır. List.of(arr) isə tam müstəqil immutable siyahıdır. Collections.unmodifiableList(list1) kopya yaratmır, list1-ə baxan dəyişdirilə bilməyən view yaradır — ona görə arr[0] dəyişəndə list3-də də görünür.',
+        optionExplanations: [
+          'Doğrudur — Arrays.asList massivə bağlıdır, set() əməliyyatı həm siyahını, həm də orijinal massivi yeniləyir.',
+          'Yanlışdır — List.of() massivin müstəqil kopyasını yaradır, arr[0] = "z" ona təsir etmir, hələ də "a" qaytarır.',
+          'Doğrudur — list3 list1-in view-sudur, list1 isə arr-a bağlıdır. arr[0] dəyişdiyi üçün list3.get(0) "z" qaytarır.',
+          'Yanlışdır — list1.add("d") problemsiz kompilyasiya olunur, sadəcə runtime-da UnsupportedOperationException atır.',
+          'Doğrudur — unmodifiableList üzərindən set() çağırışı kompilyasiya olunur, amma runtime-da UnsupportedOperationException atır.',
+          'Yanlışdır — List.of() immutable olsa da, remove(0) kompilyasiya olunur və yalnız runtime-da UnsupportedOperationException atır.'
+        ]
+      },
+      {
+        id: 2, level: 1, multi: false,
+        prompt: 'What is the output of the following code snippet?',
+        code: `var list = new LinkedList<Integer>();
+list.add(3);
+list.add(2);
+list.add(1);
+list.remove(2);
+list.remove(Integer.valueOf(2));
+System.out.println(list);`,
+        options: ['[3]', '[1]', '[3, 1]', '[2, 1]', 'IndexOutOfBoundsException is thrown.', 'The code does not compile.'],
+        correct: [0],
+        explanation: 'List interfeysində iki overloaded remove() metodu var: remove(int index) və remove(Object o). Primitiv 2 ötürüləndə Java autoboxing etmədən remove(int index) metodunu çağırır.',
+        optionExplanations: [
+          'Doğrudur — Əvvəl [3, 2, 1] yaranır. remove(2) 2-ci indeksdəki 1-i silir ([3, 2]). remove(Integer.valueOf(2)) isə 2 dəyərini silir, [3] qalır.',
+          'Yanlışdır — remove(2) 2 dəyərini yox, 2-ci indeksi silir.',
+          'Yanlışdır — 1 dəyəri 2-ci indeksdə olduğu üçün ilk remove(2) ilə silinmişdi.',
+          'Yanlışdır — 3 heç vaxt silinmir.',
+          'Yanlışdır — 2-ci indeks mövcuddur (ölçü 3-dür), ona görə exception atılmır.',
+          'Yanlışdır — Bütün sətirlər tam düzgün kompilyasiya olunur.'
+        ]
+      },
+      {
+        id: 3, level: 1, multi: true,
+        prompt: 'Which options are true of the following code? (Choose all that apply.)',
+        code: `_____________ q = new LinkedList<>();
+var u = Collections.unmodifiableCollection(q);
+q.add(10);
+q.add(12);
+q.remove(1);
+System.out.print(u);`,
+        options: [
+          'If we fill in the blank with List<Integer>, the output is [10].',
+          'If we fill in the blank with Queue<Integer>, the output is [10].',
+          'If we fill in the blank with var, the output is [10].',
+          'One or more of the scenarios does not compile.',
+          'One or more of the scenarios throws a runtime exception.'
+        ],
+        correct: [0, 2],
+        explanation: 'Bütün dəyişikliklər unmodifiable view (u) üzərində yox, orijinal q üzərində edildiyi üçün heç bir runtime exception atılmır. Fərq q.remove(1) çağırışındadır: List və LinkedList<Object> (var) üçün remove(int index) işləyir, Queue-da isə indeks yoxdur deyə remove(Object) çağırılır.',
+        optionExplanations: [
+          'Doğrudur — List<Integer> üçün remove(1) 1-ci indeksi (12-ni) silir və [10] çap olunur.',
+          'Yanlışdır — Queue-da remove(int) yoxdur; remove(Object) çağırılır, 1 tapılmır və [10, 12] çap olunur.',
+          'Doğrudur — var q = new LinkedList<>() tipi LinkedList<Object> olur; LinkedList-də remove(int) var, 12 silinir və [10] qalır.',
+          'Yanlışdır — Hər üç hal (List<Integer>, Queue<Integer>, var) problemsiz kompilyasiya olunur.',
+          'Yanlışdır — Dəyişikliklər u-ya yox, q-yə edildiyi üçün UnsupportedOperationException atılmır.'
+        ]
+      },
+      {
+        id: 4, level: 1, multi: false,
+        prompt: 'What is the result of the following code snippet?',
+        code: `var heights = new ArrayList<Integer>();
+heights.add(10);
+heights.add(null);
+heights.remove(0);
+int h = heights.get(0);
+System.out.println(h);`,
+        options: ['10', '0', 'null', 'IndexOutOfBoundsException at runtime.', 'NullPointerException at runtime.', 'The code does not compile.'],
+        correct: [4],
+        explanation: 'ArrayList<Integer> daxilində null saxlamağa icazə verir. Lakin heights.remove(0) əməliyyatından sonra 0-cı indeksdə null qalır. Onu primitiv int h dəyişəninə mənimsətdikdə Java auto-unboxing (null.intValue()) etməyə çalışır və NullPointerException atır.',
+        optionExplanations: [
+          'Yanlışdır — 10 dəyəri heights.remove(0) ilə silinib.',
+          'Yanlışdır — null unboxing zamanı 0-a çevrilmir, NullPointerException atır.',
+          'Yanlışdır — int primitiv tipi null saxlaya bilməz.',
+          'Yanlışdır — Siyahıda 1 element (null) qaldığı üçün get(0) indeks xətası vermir.',
+          'Doğrudur — null dəyərinin int tipinə unbox edilməsi runtime-da NullPointerException yaradır.',
+          'Yanlışdır — Integer-dən int-ə unboxing kompilyasiya zamanı tam qanunidir.'
+        ]
+      },
+      {
+        id: 5, level: 1, multi: false,
+        prompt: 'What is the output of the following code snippet?',
+        code: `List<String> list = new ArrayList<>();
+list.add("hawk");
+list.add("robin");
+Object[] objectArray = list.toArray();
+String[] stringArray = list.toArray(new String[0]);
+list.clear();
+System.out.println(objectArray.length + " " + stringArray.length);`,
+        options: ['0 0', '2 0', '0 2', '2 2', 'ClassCastException at runtime.', 'The code does not compile.'],
+        correct: [3],
+        explanation: 'List.toArray() metodu orijinal siyahıdan tamamilə müstəqil yeni massiv yaradır. list.clear() çağırışı yaradılmış massivlərə təsir etmir.',
+        optionExplanations: [
+          'Yanlışdır — Massivlər siyahıya bağlı deyil, clear() onları boşaltmır.',
+          'Yanlışdır — Hər iki massiv müstəqil kopyadır.',
+          'Yanlışdır — Hər iki massiv müstəqil kopyadır.',
+          'Doğrudur — Hər iki massivdə 2 element qalır və "2 2" çap olunur.',
+          'Yanlışdır — new String[0] ötürüldüyü üçün Java düzgün tipli String[] massivi yaradır.',
+          'Yanlışdır — Kod tam düzgün kompilyasiya olunur.'
+        ]
+      },
+      {
+        id: 6, level: 1, multi: false,
+        prompt: 'What is the result of the following code snippet?',
+        code: `var numbers = Arrays.asList(1, 2, 3);
+numbers.replaceAll(x -> x * 2);
+System.out.println(numbers);`,
+        options: ['[1, 2, 3]', '[2, 4, 6]', 'UnsupportedOperationException at runtime.', 'The code does not compile.'],
+        correct: [1],
+        explanation: 'Arrays.asList() ölçüsü sabit olan, lakin elementləri əvəzlənə (set/replaceAll) bilən siyahı qaytarır. replaceAll() ölçünü dəyişmədiyi üçün problemsiz işləyir.',
+        optionExplanations: [
+          'Yanlışdır — replaceAll() siyahını yerində (in-place) yeniləyir.',
+          'Doğrudur — Hər element 2-yə vurulur və [2, 4, 6] çap olunur.',
+          'Yanlışdır — Arrays.asList() üzərində add/remove exception atır, amma set/replaceAll icazəlidir.',
+          'Yanlışdır — UnaryOperator<Integer> üçün x -> x * 2 tam uyğundur.'
+        ]
+      },
+      {
+        id: 7, level: 1, multi: true,
+        prompt: 'Which of the following lines throw an UnsupportedOperationException at runtime when executed independently? (Choose all that apply.)',
+        code: `var a = Arrays.asList("x", "y");
+var b = List.of("x", "y");
+var c = List.copyOf(a);
+var d = new ArrayList<>(c);`,
+        options: [
+          'a.set(0, "z");',
+          'a.add("z");',
+          'b.set(0, "z");',
+          'c.remove(0);',
+          'd.add("z");',
+          'c.replaceAll(String::toUpperCase);'
+        ],
+        correct: [1, 2, 3, 5],
+        explanation: 'Arrays.asList (a) yalnız set/replaceAll icazə verir, add/remove exception atır. List.of (b) və List.copyOf (c) tam immutable-dır — heç bir modifikasiyaya icazə vermir. new ArrayList<>(c) (d) isə adi mutable ArrayList-dir.',
+        optionExplanations: [
+          'Yanlışdır — Arrays.asList üzərində set() icazəlidir.',
+          'Doğrudur — Arrays.asList sabit ölçülüdür, add() UnsupportedOperationException atır.',
+          'Doğrudur — List.of immutable-dır, set() UnsupportedOperationException atır.',
+          'Doğrudur — List.copyOf immutable-dır, remove() UnsupportedOperationException atır.',
+          'Yanlışdır — d yeni ArrayList-dir, add() problemsiz işləyir.',
+          'Doğrudur — List.copyOf immutable-dır, replaceAll() UnsupportedOperationException atır.'
+        ]
+      },
+      {
+        id: 8, level: 1, multi: false,
+        prompt: 'What is the result of the following code snippet?',
+        code: `List<String> list = new ArrayList<>();
+list.add("SD");
+list.add(0, "NY");
+list.set(1, "FL");
+list.remove("NY");
+list.remove(0);
+list.set(0, "?");
+System.out.println(list);`,
+        options: ['[?]', '[FL, ?]', '[]', 'IndexOutOfBoundsException at runtime.', 'The code does not compile.'],
+        correct: [3],
+        explanation: 'Addım-addım: [SD] -> [NY, SD] -> [NY, FL] -> [FL] -> []. Siyahı tam boşaldıqdan sonra list.set(0, "?") çağırılır. Boş siyahıda 0-cı indeks olmadığı üçün IndexOutOfBoundsException atılır.',
+        optionExplanations: [
+          'Yanlışdır — set() yeni element əlavə etmir, mövcud indeksi əvəzləyir.',
+          'Yanlışdır — FL artıq remove(0) ilə silinib.',
+          'Yanlışdır — Kod son sətrə çatmadan exception atır.',
+          'Doğrudur — Boş siyahıda set(0, "?") çağırışı IndexOutOfBoundsException atır.',
+          'Yanlışdır — Bütün metod çağırışları sintaktik olaraq düzgündür.'
+        ]
+      },
+      {
+        id: 9, level: 1, multi: false,
+        prompt: 'What is the output of the following code snippet?',
+        code: `var list = new LinkedList<Integer>();
+boolean r1 = list.remove(Integer.valueOf(100));
+System.out.print(r1 + " ");
+list.remove(100);
+System.out.print("done");`,
+        options: ['false done', 'true done', 'false followed by IndexOutOfBoundsException', 'IndexOutOfBoundsException immediately', 'The code does not compile.'],
+        correct: [2],
+        explanation: 'remove(Object o) element tapılmayanda sadəcə false qaytarır. Amma remove(int index) mövcud olmayan indeks veriləndə IndexOutOfBoundsException atır.',
+        optionExplanations: [
+          'Yanlışdır — list.remove(100) indeks 100-ü silməyə çalışır və exception atır.',
+          'Yanlışdır — Siyahı boş olduğu üçün r1 false olur.',
+          'Doğrudur — Əvvəl "false " çap olunur, sonra list.remove(100) IndexOutOfBoundsException atır.',
+          'Yanlışdır — İlk remove(Integer.valueOf(100)) exception atmır, false qaytarır.',
+          'Yanlışdır — Kod tam kompilyasiya olunur.'
+        ]
+      },
+      {
+        id: 10, level: 1, multi: false,
+        prompt: 'What is the result of the following code snippet?',
+        code: `var list = List.of("peacock", "chicken", "peacock", "turkey");
+System.out.print(list.indexOf("peacock") + " ");
+System.out.print(list.lastIndexOf("peacock") + " ");
+System.out.print(list.indexOf("penguin"));`,
+        options: ['0 2 -1', '0 2 0', '1 3 -1', '0 0 -1', 'The code does not compile.'],
+        correct: [0],
+        explanation: 'List indeksləri 0-dan başlayır. indexOf() ilk uyğunluğun, lastIndexOf() son uyğunluğun indeksini qaytarır. Element tapılmadıqda isə -1 qaytarılır.',
+        optionExplanations: [
+          'Doğrudur — "peacock" 0 və 2-ci indekslərdədir, "penguin" isə yoxdur (-1).',
+          'Yanlışdır — Tapılmayan element 0 yox, -1 qaytarır.',
+          'Yanlışdır — İndekslər 1-dən yox, 0-dan başlayır.',
+          'Yanlışdır — lastIndexOf() sonuncu "peacock"-un indeksini (2) qaytarır.',
+          'Yanlışdır — List.of() üzərində axtarış metodları tam qanunidir.'
+        ]
+      },
+
+      // ===================== LEVEL 2 (11..20) =====================
+      {
+        id: 11, level: 2, multi: false,
+        prompt: 'What is the output of the following code snippet?',
+        code: `var list1 = List.of(1, 2);
+var list2 = List.of(2, 1);
+var set1 = Set.of(1, 2);
+var set2 = Set.of(2, 1);
+System.out.print(list1.equals(list2) + " ");
+System.out.print(set1.equals(set2) + " ");
+System.out.print(list1.equals(set1));`,
+        options: ['true true false', 'false true false', 'false false false', 'false true true', 'The code does not compile.'],
+        correct: [1],
+        explanation: 'List.equals() elementlərin sırasını yoxlayır, Set.equals() isə sıradan asılı olmayaraq yalnız eyni elementlərin olub-olmadığını yoxlayır. Fərqli kolleksiya növləri (List vs Set) heç vaxt bərabər sayılmır.',
+        optionExplanations: [
+          'Yanlışdır — list1 və list2 fərqli sıradadır, ona görə equals() false qaytarır.',
+          'Doğrudur — list1!=list2 (false), set1==set2 (true), list1!=set1 (false).',
+          'Yanlışdır — Set bərabərliyində sıra önəmli deyil, set1.equals(set2) true-dur.',
+          'Yanlışdır — List və Set heç vaxt bərabər ola bilməz.',
+          'Yanlışdır — Kod tam kompilyasiya olunur.'
+        ]
+      },
+      {
+        id: 12, level: 2, multi: false,
+        prompt: 'What is the output of the following code snippet?',
+        code: `Deque<Integer> d = new ArrayDeque<>();
+d.push(1);
+d.offer(2);
+d.addFirst(3);
+d.offerLast(4);
+System.out.print(d.pop() + " ");
+System.out.print(d.pollLast() + " ");
+System.out.print(d.peek());`,
+        options: ['1 4 3', '3 4 1', '3 2 1', '4 3 1', 'The code does not compile.', 'An exception is thrown at runtime.'],
+        correct: [1],
+        explanation: 'push() və addFirst() önə (head), offer() və offerLast() isə arxaya (tail) əlavə edir. Addım-addım: [1] -> [1, 2] -> [3, 1, 2] -> [3, 1, 2, 4].',
+        optionExplanations: [
+          'Yanlışdır — 3 addFirst() ilə ən önə keçib, pop() onu götürür.',
+          'Doğrudur — pop() öndən 3-ü silir ([1, 2, 4]), pollLast() arxadan 4-ü silir ([1, 2]), peek() isə öndəki 1-i göstərir.',
+          'Yanlışdır — Arxada 4 var, 2 yox.',
+          'Yanlışdır — pop() öndən (3), arxadan (4) yox, silir.',
+          'Yanlışdır — ArrayDeque Deque interfeysinin bütün bu metodlarına malikdir.',
+          'Yanlışdır — Heç bir boş növbədən silmə baş vermir.'
+        ]
+      },
+      {
+        id: 13, level: 2, multi: false,
+        prompt: 'What is the result of the following statements?',
+        code: `var greetings = new ArrayDeque<String>();
+greetings.offerLast("hello");
+greetings.offerLast("hi");
+greetings.offerFirst("ola");
+greetings.pop();
+greetings.peek();
+while (greetings.peek() != null)
+   System.out.print(greetings.pop());`,
+        options: ['hello', 'hellohi', 'hellohiola', 'hiola', 'The code does not compile.', 'An exception is thrown.'],
+        correct: [1],
+        explanation: 'offerLast arxaya, offerFirst önə əlavə edir: ["ola", "hello", "hi"]. pop() öndən "ola"-nı silir -> ["hello", "hi"]. peek() sadəcə baxır, silmir. While dövrü öndən "hello", sonra "hi" çıxarıb çap edir.',
+        optionExplanations: [
+          'Yanlışdır — While dövrü növbə boşalana qədər davam edir, "hi" də çap olunur.',
+          'Doğrudur — "ola" pop() ilə silindikdən sonra "hello" və "hi" ardıcıl çap olunur: hellohi.',
+          'Yanlışdır — "ola" dövrdən əvvəl pop() ilə silinib.',
+          'Yanlışdır — pop() LIFO olsa da, növbənin önündə "hello" dayanır.',
+          'Yanlışdır — Kod tam kompilyasiya olunur.',
+          'Yanlışdır — peek() != null şərti boş növbədə pop() çağırılmasının qarşısını alır.'
+        ]
+      },
+      {
+        id: 14, level: 2, multi: true,
+        prompt: 'Which of the following statements are true about Set implementations? (Choose all that apply.)',
+        code: null,
+        options: [
+          'HashSet allows at most one null element.',
+          'TreeSet allows null elements if it is empty.',
+          'LinkedHashSet maintains insertion order.',
+          'Set.of("a", "a") returns a set with a single element "a".',
+          'HashSet uses hashCode() and equals() to check for duplicates.'
+        ],
+        correct: [0, 2, 4],
+        explanation: 'HashSet və LinkedHashSet bir ədəd null qəbul edir, lakin TreeSet (natural order ilə) null qəbul etmir (NullPointerException). Set.of() isə dublikat arqument veriləndə IllegalArgumentException atır.',
+        optionExplanations: [
+          'Doğrudur — HashSet null elementi dəstəkləyir (dublikat olmadığı üçün max 1 ədəd).',
+          'Yanlışdır — TreeSet-ə null əlavə etmək (boş olsa belə) NullPointerException atır.',
+          'Doğrudur — LinkedHashSet elementləri daxil edilmə (encounter) sırası ilə saxlayır.',
+          'Yanlışdır — Set.of() dublikat elementlə çağırıldıqda runtime-da IllegalArgumentException atır.',
+          'Doğrudur — HashSet əvvəl hashCode() ilə bucket tapır, sonra equals() ilə müqayisə edir.'
+        ]
+      },
+      {
+        id: 15, level: 2, multi: false,
+        prompt: 'What is the output of the following code snippet?',
+        code: `Set<Integer> set = new TreeSet<>();
+boolean b1 = set.add(66);
+boolean b2 = set.add(10);
+boolean b3 = set.add(66);
+boolean b4 = set.add(8);
+System.out.print(b3 + " ");
+for (Integer value : set)
+   System.out.print(value + ",");`,
+        options: ['false 66,10,8,', 'true 8,10,66,', 'false 8,10,66,', 'false 66,8,10,', 'The code does not compile.'],
+        correct: [2],
+        explanation: 'Set dublikat qəbul etmədiyi üçün ikinci dəfə 66 əlavə etdikdə add() false qaytarır. TreeSet elementləri təbii artan sırada (8, 10, 66) saxlayır.',
+        optionExplanations: [
+          'Yanlışdır — 66,10,8 daxil edilmə sırasıdır (LinkedHashSet belə edərdi), TreeSet isə sıralayır.',
+          'Yanlışdır — 66 artıq mövcud olduğu üçün b3 false olur.',
+          'Doğrudur — b3 false-dur, TreeSet isə 8,10,66 şəklində artan sırada çap edir.',
+          'Yanlışdır — Bu təsadüfi sıradır (HashSet davranışı).',
+          'Yanlışdır — Integer Comparable-dır, kod problemsiz kompilyasiya olunur.'
+        ]
+      },
+      {
+        id: 16, level: 2, multi: false,
+        prompt: 'What happens when the following code is executed?',
+        code: `Queue<String> q = new LinkedList<>();
+System.out.print(q.poll() + " ");
+System.out.print(q.peek() + " ");
+System.out.print(q.element());`,
+        options: [
+          'null null null',
+          'null null followed by NoSuchElementException',
+          'NoSuchElementException immediately',
+          'null followed by NoSuchElementException',
+          'The code does not compile.'
+        ],
+        correct: [1],
+        explanation: 'Queue metodlarının iki qrupu var: poll() və peek() boş növbədə null qaytarır; remove() və element() isə boş növbədə NoSuchElementException atır.',
+        optionExplanations: [
+          'Yanlışdır — element() null qaytarmır, exception atır.',
+          'Doğrudur — poll() -> null, peek() -> null, element() -> NoSuchElementException.',
+          'Yanlışdır — İlk iki metod (poll və peek) təhlükəsizdir, exception atmır.',
+          'Yanlışdır — peek() də exception atmır, null qaytarır.',
+          'Yanlışdır — LinkedList Queue interfeysini implement edir.'
+        ]
+      },
+      {
+        id: 17, level: 2, multi: false,
+        prompt: 'What is the output of the following code snippet?',
+        code: `Collection<String> set = new HashSet<>();
+set.add("Wand");
+set.add("");
+set.add(" ");
+set.removeIf(String::isEmpty);
+System.out.println(set.size());`,
+        options: ['0', '1', '2', '3', 'The code does not compile.'],
+        correct: [2],
+        explanation: 'String::isEmpty yalnız uzunluğu 0 olan "" sətirini true sayır. Boşluq simvolu (" ") isEmpty() üçün false qaytarır (isBlank() olsaydı true olardı).',
+        optionExplanations: [
+          'Yanlışdır — "Wand" və " " silinmir.',
+          'Yanlışdır — " " (space) isEmpty() deyil, uzunluğu 1-dir.',
+          'Doğrudur — Yalnız "" silinir; "Wand" və " " qalır, ölçü 2 olur.',
+          'Yanlışdır — "" elementi silinir.',
+          'Yanlışdır — removeIf(Predicate) Collection interfeysinin standart metodudur.'
+        ]
+      },
+      {
+        id: 18, level: 2, multi: false,
+        prompt: 'What is the output of the following code snippet?',
+        code: `Deque<String> stack = new ArrayDeque<>();
+stack.push("A");
+stack.push("B");
+stack.offer("C");
+System.out.print(stack.peek() + " ");
+System.out.print(stack.poll() + " ");
+System.out.print(stack.pop());`,
+        options: ['C B A', 'B B A', 'B A C', 'A B C', 'NoSuchElementException at runtime.'],
+        correct: [1],
+        explanation: 'push() önə (top), offer() isə arxaya (bottom) qoyur! Növbə: ["B", "A", "C"]. peek() öndəki "B"-ni oxuyur (silmir), poll() öndən "B"-ni silir, pop() isə növbəti "A"-nı silir.',
+        optionExplanations: [
+          'Yanlışdır — offer("C") önə yox, arxaya əlavə edir.',
+          'Doğrudur — peek()="B", poll()="B", pop()="A" -> "B B A".',
+          'Yanlışdır — peek() elementi silmir, ona görə poll() yenə "B" qaytarır.',
+          'Yanlışdır — push("B") "A"-nın önünə düşür.',
+          'Yanlışdır — Növbədə 3 element var, exception atılmır.'
+        ]
+      },
+      {
+        id: 19, level: 2, multi: false,
+        prompt: 'What happens when trying to add null to an ArrayDeque?',
+        code: `Deque<String> d = new ArrayDeque<>();
+d.offer(null);
+System.out.println(d.size());`,
+        options: ['0', '1', 'NullPointerException at runtime.', 'IllegalArgumentException at runtime.', 'The code does not compile.'],
+        correct: [2],
+        explanation: 'ArrayDeque daxildə null dəyərini boş növbə siqnalı (poll/peek üçün) kimi istifadə etdiyinə görə null element əlavə etməyə icazə vermir və NullPointerException atır.',
+        optionExplanations: [
+          'Yanlışdır — offer(null) false qaytarmır, birbaşa exception atır.',
+          'Yanlışdır — ArrayDeque null saxlaya bilməz.',
+          'Doğrudur — ArrayDeque null qəbul etmir və NullPointerException atır.',
+          'Yanlışdır — Atılan exception NullPointerException-dır.',
+          'Yanlışdır — Kompilyasiya zamanı null String kimi qəbul olunur.'
+        ]
+      },
+      {
+        id: 20, level: 2, multi: true,
+        prompt: 'Which of the following classes implement both List and Deque? (Choose all that apply.)',
+        code: null,
+        options: ['ArrayList', 'LinkedList', 'ArrayDeque', 'HashSet', 'TreeSet'],
+        correct: [1],
+        explanation: 'Java Collections Framework-də həm List, həm də Deque interfeysini implement edən yeganə standart sinif LinkedList-dir.',
+        optionExplanations: [
+          'Yanlışdır — ArrayList yalnız List (və SequencedCollection) implement edir.',
+          'Doğrudur — LinkedList həm List, həm də Deque interfeysini implement edir.',
+          'Yanlışdır — ArrayDeque yalnız Deque implement edir, List deyil.',
+          'Yanlışdır — HashSet Set implement edir.',
+          'Yanlışdır — TreeSet Set / NavigableSet / SequencedSet implement edir.'
+        ]
+      },
+
+      // ===================== LEVEL 3 (21..30) =====================
+      {
+        id: 21, level: 3, multi: false,
+        prompt: 'What is the result of the following code?',
+        code: `4: Map m = new HashMap();
+5: m.put(123, "456");
+6: m.put("abc", "def");
+7: System.out.println(m.contains("123"));`,
+        options: ['false', 'true', 'Compiler error on line 4.', 'Compiler error on line 5.', 'Compiler error on line 7.', 'A runtime exception is thrown.'],
+        correct: [4],
+        explanation: 'Map interfeysi Collection-dan törəmir və onda contains() adlı metod yoxdur. Map-də yalnız containsKey() və containsValue() metodları var.',
+        optionExplanations: [
+          'Yanlışdır — Kod 7-ci sətirdə kompilyasiya olunmur.',
+          'Yanlışdır — Kod kompilyasiya olunmur.',
+          'Yanlışdır — Raw type Map xəbərdarlıq verir, amma kompilyasiya olunur.',
+          'Yanlışdır — Raw Map istənilən Object açar/dəyər qəbul edir.',
+          'Doğrudur — Map interfeysində contains() metodu yoxdur, 7-ci sətir compile error verir.',
+          'Yanlışdır — Kompilyasiya olunmadığı üçün işə düşmür.'
+        ]
+      },
+      {
+        id: 22, level: 3, multi: false,
+        prompt: 'What is the result of the following code snippet?',
+        code: `Map<String, Integer> map = new TreeMap<>();
+map.put("a", 1);
+map.put("b", null);
+map.putIfAbsent("a", 10);
+map.putIfAbsent("b", 20);
+map.merge("a", 5, (v1, v2) -> null);
+map.merge("c", 30, (v1, v2) -> v1 + v2);
+System.out.println(map);`,
+        options: ['{a=null, b=20, c=30}', '{a=null, b=null, c=30}', '{b=20, c=30}', '{b=null, c=30}', 'NullPointerException at runtime.', 'The code does not compile.'],
+        correct: [2],
+        explanation: 'putIfAbsent() açar yoxdursa və ya dəyəri null-dırsa yeni dəyər yazır ("b" -> 20, "a" dəyişmir). merge() zamanı mapper funksiyası null qaytararsa, həmin açar ("a") xəritədən silinir. "c" olmadığı üçün mapper çağırılmadan birbaşa 30 yazılır.',
+        optionExplanations: [
+          'Yanlışdır — merge() mapper-i null qaytardıqda açar null dəyərlə qalmır, tamamilə silinir.',
+          'Yanlışdır — putIfAbsent("b", 20) null dəyərini 20 ilə əvəzləyir.',
+          'Doğrudur — "a" silinir, "b"=20, "c"=30 qalır.',
+          'Yanlışdır — "b"-nin dəyəri 20 olub.',
+          'Yanlışdır — TreeMap null açar qəbul etmir, amma null dəyər (value) qəbul edir.',
+          'Yanlışdır — Kod tam kompilyasiya olunur.'
+        ]
+      },
+      {
+        id: 23, level: 3, multi: false,
+        prompt: 'Assuming keys are printed in order, what is the result of the following?',
+        code: `var map = new HashMap<Integer, Integer>();
+map.put(1, 10);
+map.put(2, 20);
+map.put(3, null);
+map.merge(1, 3, (a, b) -> a + b);
+map.merge(3, 3, (a, b) -> a + b);
+System.out.println(map);`,
+        options: ['{1=10, 2=20, 3=3}', '{1=13, 2=20, 3=null}', '{1=13, 2=20, 3=3}', '{1=13, 2=20}', 'NullPointerException at runtime.'],
+        correct: [2],
+        explanation: 'merge(1, 3, ...) üçün 1-in dəyəri 10-dur -> 10 + 3 = 13. merge(3, 3, ...) üçün 3-ün dəyəri null-dır -> BiFunction çağırılmır (NPE atılmır!) və birbaşa 3 yazılır.',
+        optionExplanations: [
+          'Yanlışdır — 1 açarının dəyəri 10 + 3 = 13 olur.',
+          'Yanlışdır — 3 açarının null dəyəri 3 ilə əvəzlənir.',
+          'Doğrudur — {1=13, 2=20, 3=3} alınır.',
+          'Yanlışdır — 3 açarı silinmir, dəyəri 3 olur.',
+          'Yanlışdır — Mövcud dəyər null olanda merge() funksiyanı çağırmır.'
+        ]
+      },
+      {
+        id: 24, level: 3, multi: true,
+        prompt: 'Which of the following will compile when filling in the blank? (Choose all that apply.)',
+        code: `var list = List.of(1, 2, 3);
+var set = Set.of(1, 2, 3);
+var map = Map.of(1, 2, 3, 4);
+____________.forEach(System.out::println);`,
+        options: ['list', 'set', 'map', 'map.keys()', 'map.keySet()', 'map.values()', 'map.entrySet()'],
+        correct: [0, 1, 4, 5, 6],
+        explanation: 'System.out::println 1 parametr qəbul edən Consumer-dır. Map.forEach() isə 2 parametrli BiConsumer(k, v) tələb edir, ona görə map.forEach(System.out::println) kompilyasiya olunmur. keySet(), values(), entrySet() isə Collection/Set qaytardığı üçün 1 parametrli forEach işləyir.',
+        optionExplanations: [
+          'Doğrudur — List-in forEach metodu Consumer (1 parametr) qəbul edir.',
+          'Doğrudur — Set-in forEach metodu Consumer (1 parametr) qəbul edir.',
+          'Yanlışdır — Map.forEach() BiConsumer (2 parametr) gözləyir, System.out::println uyğun gəlmir.',
+          'Yanlışdır — Map-də keys() adlı metod yoxdur (keySet() var).',
+          'Doğrudur — keySet() Set<Integer> qaytarır.',
+          'Doğrudur — values() Collection<Integer> qaytarır.',
+          'Doğrudur — entrySet() Set<Map.Entry<Integer, Integer>> qaytarır.'
+        ]
+      },
+      {
+        id: 25, level: 3, multi: false,
+        prompt: 'What is the output of the following code snippet?',
+        code: `Map<Integer, Integer> map = new HashMap<>();
+map.put(1, 2);
+map.put(2, 4);
+Integer original = map.replace(2, 10);
+Integer missing = map.replace(3, 20);
+map.replaceAll((k, v) -> k + v);
+System.out.println(original + " " + missing + " " + map.get(2));`,
+        options: ['10 null 12', '4 null 12', '4 20 12', '4 null 10', 'NullPointerException at runtime.'],
+        correct: [1],
+        explanation: 'replace(k, v) yalnız açar mövcuddursa dəyəri yeniləyir və köhnə dəyəri qaytarır; açar yoxdursa (3) heç nə əlavə etmir və null qaytarır. replaceAll((k, v) -> k + v) sonra 2 -> 2 + 10 = 12 edir.',
+        optionExplanations: [
+          'Yanlışdır — replace() yeni dəyəri (10) yox, köhnə dəyəri (4) qaytarır.',
+          'Doğrudur — original=4, missing=null, map.get(2)=12.',
+          'Yanlışdır — 3 açarı xəritədə olmadığı üçün replace(3, 20) null qaytarır.',
+          'Yanlışdır — replaceAll() 2 açarının dəyərini 2 + 10 = 12 edir.',
+          'Yanlışdır — Heç bir null unboxing baş vermir.'
+        ]
+      },
+      {
+        id: 26, level: 3, multi: true,
+        prompt: 'What is the result of the following code? (Choose all that apply.)',
+        code: `48: var map = Map.of(1, 2, 3, 6);
+49: var list = List.copyOf(map.entrySet());
+50: List<Integer> one = List.of(8, 16, 2);
+51: var thirdCopy = new ArrayList<>(List.copyOf(one));
+52: list.replaceAll(x -> x * 2);
+53: one.replaceAll(x -> x * 2);
+54: thirdCopy.replaceAll(x -> x * 2);
+55: System.out.println(thirdCopy);`,
+        options: [
+          'One line fails to compile.',
+          'Two lines fail to compile.',
+          'The code compiles and throws an exception at runtime.',
+          'If any lines with compiler errors are removed, the code throws an exception at runtime.',
+          'If any lines with compiler errors are removed, the code prints [16, 32, 4].'
+        ],
+        correct: [0, 3],
+        explanation: 'map.entrySet() Set<Map.Entry<Integer, Integer>> qaytarır, ona görə list-in elementləri Integer yox, Map.Entry obyektləridir. 52-ci sətirdə x * 2 kompilyasiya olunmur. 53-cü sətir kompilyasiya olunur, amma List.of() immutable olduğu üçün 52 silinsə belə runtime-da UnsupportedOperationException atır.',
+        optionExplanations: [
+          'Doğrudur — Yalnız 52-ci sətir (Map.Entry * 2) kompilyasiya olunmur.',
+          'Yanlışdır — 53-cü sətir compile error deyil, runtime exception-dır.',
+          'Yanlışdır — 52-ci sətirə görə kod kompilyasiya olunmur.',
+          'Doğrudur — 52 silinsə, 53-cü sətir (one.replaceAll) runtime-da UnsupportedOperationException atır.',
+          'Yanlışdır — İcra 53-cü sətirdə dayandığı üçün 55-ci sətrə çatmır.'
+        ]
+      },
+      {
+        id: 27, level: 3, multi: false,
+        prompt: 'What is the output of the following code snippet?',
+        code: `Map<Character, String> map = new HashMap<>();
+map.put('x', "spot");
+map.put('y', null);
+System.out.print(map.getOrDefault('x', "none") + ",");
+System.out.print(map.getOrDefault('y', "none") + ",");
+System.out.print(map.getOrDefault('z', "none"));`,
+        options: ['spot,none,none', 'spot,null,none', 'spot,null,null', 'none,none,none', 'The code does not compile.'],
+        correct: [1],
+        explanation: 'getOrDefault() yalnız açar xəritədə ÜMUMİYYƏTLƏ yoxdursa default dəyəri qaytarır. \'y\' açarı xəritədə mövcuddur (dəyəri null olsa belə), ona görə null qaytarır.',
+        optionExplanations: [
+          'Yanlışdır — \'y\' açarı mövcuddur, ona görə "none" yox, null qaytarır.',
+          'Doğrudur — \'x\' -> "spot", \'y\' -> null, \'z\' (yoxdur) -> "none".',
+          'Yanlışdır — \'z\' yoxdur, ona görə default "none" qayıdır.',
+          'Yanlışdır — \'x\' mövcuddur.',
+          'Yanlışdır — Kod tam kompilyasiya olunur.'
+        ]
+      },
+      {
+        id: 28, level: 3, multi: false,
+        prompt: 'What happens when the following code is executed?',
+        code: `Map<String, String> map = new TreeMap<>();
+map.put("a", null);
+map.put(null, "b");
+System.out.println(map.size());`,
+        options: ['1', '2', 'NullPointerException on line 2.', 'NullPointerException on line 3.', 'The code does not compile.'],
+        correct: [3],
+        explanation: 'TreeMap açarları compareTo() ilə sıraladığı üçün null açara (key) icazə vermir, amma null dəyərə (value) icazə verir.',
+        optionExplanations: [
+          'Yanlışdır — 3-cü sətirdə exception atılır.',
+          'Yanlışdır — TreeMap null açar qəbul etmir.',
+          'Yanlışdır — null dəyər (value) TreeMap-də tam qanunidir.',
+          'Doğrudur — map.put(null, "b") null açar olduğu üçün NullPointerException atır.',
+          'Yanlışdır — Kompilyasiya xətası yoxdur.'
+        ]
+      },
+      {
+        id: 29, level: 3, multi: false,
+        prompt: 'What is the result of the following code snippet?',
+        code: `var map = Map.ofEntries(
+   Map.entry("k1", "v1"),
+   Map.entry("k2", "v2")
+);
+System.out.println(map.put("k3", "v3"));`,
+        options: ['null', 'v3', 'UnsupportedOperationException at runtime.', 'The code does not compile.'],
+        correct: [2],
+        explanation: 'Map.ofEntries() immutable Map yaradır. Onun üzərində put() çağırmaq kompilyasiya olunur, amma runtime-da UnsupportedOperationException atır.',
+        optionExplanations: [
+          'Yanlışdır — Immutable xəritəyə əlavə etmək olmur.',
+          'Yanlışdır — Exception atılır.',
+          'Doğrudur — Map.ofEntries() immutable-dır, put() runtime-da UnsupportedOperationException atır.',
+          'Yanlışdır — Map.ofEntries() və Map.entry() sintaksisi tam düzgündür.'
+        ]
+      },
+      {
+        id: 30, level: 3, multi: false,
+        prompt: 'What is the output of the following code snippet?',
+        code: `BiFunction<String, String, String> mapper =
+   (v1, v2) -> v1.length() > v2.length() ? v1 : v2;
+Map<String, String> fav = new LinkedHashMap<>();
+fav.put("Jenny", "Bus Tour");
+fav.put("Tom", "Tram");
+String r1 = fav.merge("Jenny", "Skyride", mapper);
+String r2 = fav.merge("Tom", "Skyride", mapper);
+System.out.println(r1 + " | " + r2);`,
+        options: ['Skyride | Skyride', 'Bus Tour | Tram', 'Bus Tour | Skyride', 'Skyride | Tram', 'The code does not compile.'],
+        correct: [2],
+        explanation: 'mapper daha uzun sətiri seçir. "Bus Tour" (8) > "Skyride" (7) -> "Bus Tour". "Tram" (4) < "Skyride" (7) -> "Skyride". merge() yenilənmiş (və ya qalan) dəyəri qaytarır.',
+        optionExplanations: [
+          'Yanlışdır — "Bus Tour" "Skyride"-dan uzundur.',
+          'Yanlışdır — "Skyride" "Tram"-dan uzundur.',
+          'Doğrudur — r1="Bus Tour", r2="Skyride".',
+          'Yanlışdır — Müqayisə tərsinə aparılıb.',
+          'Yanlışdır — Kod tam kompilyasiya olunur.'
+        ]
+      },
+
+      // ===================== LEVEL 4 (31..40) =====================
+      {
+        id: 31, level: 4, multi: false,
+        prompt: 'What is the result of the following program?',
+        code: `public record Sorted(int num, String text)
+   implements Comparable<Sorted>, Comparator<Sorted> {
+   public String toString() { return "" + num; }
+   public int compareTo(Sorted s) { return text.compareTo(s.text); }
+   public int compare(Sorted s1, Sorted s2) { return s1.num - s2.num; }
+
+   public static void main(String[] args) {
+      var s1 = new Sorted(88, "a");
+      var s2 = new Sorted(55, "b");
+      SequencedSet<Sorted> t1 = new TreeSet<Sorted>();
+      t1.add(s1); t1.add(s2);
+      var t2 = new TreeSet<Sorted>(s1);
+      t2.add(s1); t2.add(s2);
+      System.out.println(t1 + " " + t2);
+   }
+}`,
+        options: ['[55, 88] [55, 88]', '[55, 88] [88, 55]', '[88, 55] [55, 88]', '[88, 55] [88, 55]', 'The code does not compile.', 'A runtime exception is thrown.'],
+        correct: [2],
+        explanation: 't1 boş konstruktorla yaradılıb, ona görə compareTo() (text üzrə: "a" < "b") işləyir -> [s1, s2] -> [88, 55]. t2-yə isə Comparator kimi s1 ötürülüb, ona görə compare() (num üzrə: 55 < 88) işləyir -> [s2, s1] -> [55, 88].',
+        optionExplanations: [
+          'Yanlışdır — t1 rəqəmə yox, text-ə görə sıralanır.',
+          'Yanlışdır — t1 və t2 yerləri səhv düşüb.',
+          'Doğrudur — t1=[88, 55], t2=[55, 88].',
+          'Yanlışdır — t2 Comparator istifadə etdiyi üçün num-a görə sıralanır.',
+          'Yanlışdır — Record həm Comparable, həm Comparator implement edə bilər; TreeSet SequencedSet-dir.',
+          'Yanlışdır — Heç bir exception atılmır.'
+        ]
+      },
+      {
+        id: 32, level: 4, multi: false,
+        prompt: 'What is the output of the following code snippet?',
+        code: `SequencedMap<Integer, String> cats = new TreeMap<>();
+cats.put(3, "Snowball");
+cats.put(2, "Sugar");
+cats.put(1, "Minnie Mouse");
+cats.pollFirstEntry();
+var id = cats.lastEntry().getKey();
+cats.pollFirstEntry();
+System.out.print(cats.firstEntry().getValue());`,
+        options: ['Minnie Mouse', 'Snowball', 'Sugar', 'The code does not compile.', 'An exception is thrown at runtime.'],
+        correct: [1],
+        explanation: 'TreeMap açarları artan sırada saxlayır: {1=Minnie Mouse, 2=Sugar, 3=Snowball}. İlk pollFirstEntry() 1-i silir. lastEntry() 3-ü silmədən oxuyur. İkinci pollFirstEntry() 2-ni silir. Qalan yeganə element 3=Snowball-dır.',
+        optionExplanations: [
+          'Yanlışdır — Minnie Mouse ilk pollFirstEntry() ilə silinib.',
+          'Doğrudur — Sonda yalnız 3="Snowball" qalır.',
+          'Yanlışdır — Sugar ikinci pollFirstEntry() ilə silinib.',
+          'Yanlışdır — TreeMap SequencedMap-dir, Integer Comparable-dır.',
+          'Yanlışdır — pollFirstEntry() və firstEntry() TreeMap-də tam dəstəklənir.'
+        ]
+      },
+      {
+        id: 33, level: 4, multi: false,
+        prompt: 'What is the output of the following code snippet?',
+        code: `var fishes = new TreeSet<String>();
+fishes.add("Koi");
+fishes.addFirst("clown");
+fishes.add("carp");
+for (var fish : fishes)
+   System.out.print(fish + ", ");`,
+        options: ['carp, clown, Koi,', 'Koi, carp, clown,', 'clown, Koi, carp,', 'The code does not compile.', 'UnsupportedOperationException at runtime.'],
+        correct: [4],
+        explanation: 'TreeSet SequencedSet interfeysini implement etdiyi üçün addFirst() metodu kompilyasiya olunur. Lakin TreeSet sıralı struktur olduğu üçün zorla başa/sona element əlavə etməyə icazə vermir və runtime-da UnsupportedOperationException atır.',
+        optionExplanations: [
+          'Yanlışdır — addFirst() çağırışında exception atılır.',
+          'Yanlışdır — add("clown") olsaydı belə olardı, amma addFirst() exception atır.',
+          'Yanlışdır — TreeSet-də addFirst() işləmir.',
+          'Yanlışdır — TreeSet SequencedSet olduğu üçün metod mövcuddur və kompilyasiya olunur.',
+          'Doğrudur — TreeSet.addFirst() runtime-da UnsupportedOperationException atır.'
+        ]
+      },
+      {
+        id: 34, level: 4, multi: false,
+        prompt: 'Which of the following fills in the blank, allowing the code to compile and run without issue?',
+        code: `SequencedCollection<String> animals = new _____________<>();
+animals.addFirst("lions");
+animals.addLast("tigers");
+for (var a : animals)
+   System.out.println(a);
+System.out.println(animals.get(0));`,
+        options: ['HashSet', 'LinkedList', 'ArrayList', 'TreeSet', 'None of the above'],
+        correct: [4],
+        explanation: 'animals dəyişəninin referans tipi SequencedCollection<String>-dir. SequencedCollection interfeysində get(int index) metodu yoxdur (o yalnız List-dədir; SequencedCollection-da getFirst() var). Buna görə boşluğa nə yazırsan yaz, son sətir kompilyasiya olunmur.',
+        optionExplanations: [
+          'Yanlışdır — HashSet nə SequencedCollection-dır, nə də get(0) var.',
+          'Yanlışdır — Referans tipi SequencedCollection olduğu üçün animals.get(0) kompilyasiya olunmur.',
+          'Yanlışdır — Referans tipi SequencedCollection olduğu üçün animals.get(0) kompilyasiya olunmur.',
+          'Yanlışdır — Həm addFirst() exception atar, həm də get(0) kompilyasiya olunmur.',
+          'Doğrudur — Heç biri animals.get(0) sətrini kompilyasiya etdirə bilməz.'
+        ]
+      },
+      {
+        id: 35, level: 4, multi: true,
+        prompt: 'Which of the following statements are true? (Choose all that apply.)',
+        code: null,
+        options: [
+          'Comparable is in the java.util package.',
+          'Comparator is in the java.util package.',
+          'compare() is in the Comparable interface.',
+          'compare() is in the Comparator interface.',
+          'compare() takes one method parameter.',
+          'compare() takes two method parameters.'
+        ],
+        correct: [1, 3, 5],
+        explanation: 'Comparable java.lang paketindədir və 1 parametrli compareTo(T o) metoduna malikdir. Comparator isə java.util paketindədir və 2 parametrli compare(T o1, T o2) metoduna malikdir.',
+        optionExplanations: [
+          'Yanlışdır — Comparable java.lang paketindədir.',
+          'Doğrudur — Comparator java.util paketindədir.',
+          'Yanlışdır — Comparable-da compareTo() metodu var.',
+          'Doğrudur — compare() Comparator interfeysindədir.',
+          'Yanlışdır — compareTo() 1 parametr alır, compare() 2 parametr alır.',
+          'Doğrudur — compare(T o1, T o2) 2 parametr qəbul edir.'
+        ]
+      },
+      {
+        id: 36, level: 4, multi: true,
+        prompt: 'Which of the following can fill in the blank to print [7, 5, 3]? (Choose all that apply.)',
+        code: `public record Platypus(String name, int beakLength) {
+   @Override public String toString() { return "" + beakLength; }
+   public static void main(String[] args) {
+      var list = Arrays.asList(
+         new Platypus("Paula", 3),
+         new Platypus("Peter", 5),
+         new Platypus("Peter", 7)
+      );
+      Collections.sort(list, Comparator.comparing_______________);
+      System.out.println(list);
+   }
+}`,
+        options: [
+          '(Platypus::beakLength)',
+          '(Platypus::beakLength).reversed()',
+          '(Platypus::name).thenComparingInt(Platypus::beakLength).reversed()',
+          '(Platypus::name).thenComparing(Comparator.comparing(Platypus::beakLength).reversed())',
+          '(Platypus::name).thenComparingNumber(Platypus::beakLength).reversed()'
+        ],
+        correct: [1, 2],
+        explanation: 'Bize azalan sıra [7, 5, 3] lazımdır. beakLength üzrə tərsinə çevirmək (B) və ya əvvəl name (Paula < Peter), sonra beakLength (3 < 5 < 7) artan düzüb hamısını reversed() etmək (C) [7, 5, 3] verir.',
+        optionExplanations: [
+          'Yanlışdır — Artan sıra [3, 5, 7] verir.',
+          'Doğrudur — beakLength üzrə azalan sıra [7, 5, 3] verir.',
+          'Doğrudur — Artan sıra [3(Paula), 5(Peter), 7(Peter)] olur, reversed() onu [7, 5, 3] edir.',
+          'Yanlışdır — Paula əvvəldə qalır, nəticə [3, 7, 5] olur.',
+          'Yanlışdır — thenComparingNumber() adlı metod mövcud deyil (compile error).'
+        ]
+      },
+      {
+        id: 37, level: 4, multi: false,
+        prompt: 'What is the result of the following code?',
+        code: `Comparator<Integer> c1 = (o1, o2) -> o2 - o1;
+Comparator<Integer> c2 = Comparator.naturalOrder();
+Comparator<Integer> c3 = Comparator.reverseOrder();
+var list = Arrays.asList(5, 4, 7, 2);
+Collections.sort(list, _____________);
+Collections.reverse(list);
+Collections.reverse(list);
+System.out.println(Collections.binarySearch(list, 2));`,
+        options: [
+          'One or more of the comparators can fill in the blank so that the code prints 0.',
+          'One or more of the comparators can fill in the blank so that the code prints 3.',
+          'The result is undefined regardless of which comparator is used.',
+          'A runtime exception is thrown regardless of which comparator is used.',
+          'The code does not compile.'
+        ],
+        correct: [0],
+        explanation: 'İki dəfə Collections.reverse(list) çağırmaq siyahını əvvəlki halına qaytarır. c2 (naturalOrder) ilə siyahı [2, 4, 5, 7] olur. binarySearch(list, 2) artan sıra gözləyir və 2-ni 0-cı indeksdə tapır.',
+        optionExplanations: [
+          'Doğrudur — c2 istifadə olunduqda siyahı [2, 4, 5, 7] olur və binarySearch 0 qaytarır.',
+          'Yanlışdır — c1 və c3 azalan sıradır, binarySearch(list, key) isə artan sıra tələb edir (nəticə undefined olur).',
+          'Yanlışdır — c2 ilə nəticə dəqiq 0-dır.',
+          'Yanlışdır — Arrays.asList() üzərində sort və reverse işləyir, exception atılmır.',
+          'Yanlışdır — Kod tam kompilyasiya olunur.'
+        ]
+      },
+      {
+        id: 38, level: 4, multi: false,
+        prompt: 'What is the result of the following program?',
+        code: `public class MyComparator implements Comparator<String> {
+   public int compare(String a, String b) {
+      return b.toLowerCase().compareTo(a.toLowerCase());
+   }
+   public static void main(String[] args) {
+      String[] values = { "123", "Abb", "aab" };
+      Arrays.sort(values, new MyComparator());
+      for (var s : values)
+         System.out.print(s + " ");
+   }
+}`,
+        options: ['Abb aab 123', 'aab Abb 123', '123 Abb aab', '123 aab Abb', 'The code does not compile.'],
+        correct: [0],
+        explanation: 'Kiçik hərflərə çevirdikdən sonra təbii sıra (7Up qaydası: rəqəmlər hərflərdən əvvəl): "123" < "aab" < "abb". Metod b.compareTo(a) yazdığı üçün sıra tərsinə çevrilir: Abb, aab, 123.',
+        optionExplanations: [
+          'Doğrudur — Tərsinə kiçik hərfli sıralama: "abb" (Abb) > "aab" (aab) > "123".',
+          'Yanlışdır — "abb" "aab"-dan böyükdür, tərs sırada birinci gəlir.',
+          'Yanlışdır — Bu artan sıradır, kod isə b.compareTo(a) ilə azalan sıralayır.',
+          'Yanlışdır — Həm artan sıradır, həm də b.compareTo(a) nəzərə alınmayıb.',
+          'Yanlışdır — Kod tam kompilyasiya olunur.'
+        ]
+      },
+      {
+        id: 39, level: 4, multi: true,
+        prompt: 'Given record Rabbit(int id) {}, which options compile? (Choose all that apply.)',
+        code: `record Rabbit(int id) {}
+// inside main:
+List<Rabbit> list = new ArrayList<>();
+list.add(new Rabbit(3));`,
+        options: [
+          'Collections.sort(list);',
+          'Collections.sort(list, (r1, r2) -> r1.id() - r2.id());',
+          'Set<Rabbit> set = new TreeSet<>(); set.add(new Rabbit(1));',
+          'list.sort(Comparator.comparingInt(Rabbit::id));',
+          'Collections.binarySearch(list, new Rabbit(3));'
+        ],
+        correct: [1, 2, 3],
+        explanation: 'Rabbit Comparable deyil. Collections.sort(list) və Collections.binarySearch(list, key) Comparable-ı compile-time-da tələb edir. TreeSet isə Comparable-ı compile-time-da yoxlamır (yalnız runtime-da ClassCastException atır).',
+        optionExplanations: [
+          'Yanlışdır — Collections.sort(List<T extends Comparable>) compile error verir.',
+          'Doğrudur — Comparator verildiyi üçün Rabbit-in Comparable olmasına ehtiyac yoxdur.',
+          'Doğrudur — Kompilyasiya olunur! (İşə düşəndə ClassCastException atacaq, amma sual compile-ı soruşur.)',
+          'Doğrudur — List.sort(Comparator) tam düzgün kompilyasiya olunur.',
+          'Yanlışdır — Tək arqumentli binarySearch Rabbit-in Comparable olmasını compile-time-da tələb edir.'
+        ]
+      },
+      {
+        id: 40, level: 4, multi: true,
+        prompt: 'Which of the following code snippets compile and run without throwing an exception? (Choose all that apply.)',
+        code: null,
+        options: [
+          'SequencedMap<String, Integer> m = new HashMap<>(); m.put("a", 1);',
+          'SequencedSet<String> s = new LinkedHashSet<>(); s.addFirst("a"); s.addLast("b");',
+          'SequencedMap<String, Integer> m = new TreeMap<>(); m.putFirst("a", 1);',
+          'SequencedCollection<String> c = new TreeSet<>(Set.of("b", "a")); c.removeFirst();',
+          'SequencedMap<String, Integer> m = new LinkedHashMap<>(); m.putFirst("a", 1);'
+        ],
+        correct: [1, 3, 4],
+        explanation: 'HashMap və HashSet sequenced deyil (compile error). TreeSet/TreeMap-də addFirst/putFirst UnsupportedOperationException atır, amma removeFirst()/pollFirstEntry() normal işləyir. LinkedHashSet və LinkedHashMap isə addFirst/putFirst dəstəkləyir.',
+        optionExplanations: [
+          'Yanlışdır — HashMap SequencedMap implement etmir (compile error).',
+          'Doğrudur — LinkedHashSet addFirst() və addLast() dəstəkləyir.',
+          'Yanlışdır — TreeMap.putFirst() runtime-da UnsupportedOperationException atır.',
+          'Doğrudur — TreeSet.removeFirst() ən kiçik elementi ("a") silir, problemsiz işləyir.',
+          'Doğrudur — LinkedHashMap putFirst() dəstəkləyir.'
+        ]
+      },
+
+      // ===================== LEVEL 5 (41..50) =====================
+      {
+        id: 41, level: 5, multi: false,
+        prompt: 'What code change is needed to make the method compile, assuming there is no class named T?',
+        code: `public static T identity(T t) {
+   return t;
+}`,
+        options: [
+          'Add <T> after the public keyword.',
+          'Add <T> after the static keyword.',
+          'Add <T> after T.',
+          'Add <?> after the static keyword.',
+          'No change is required. The code already compiles.'
+        ],
+        correct: [1],
+        explanation: 'Generic metodun tip parametri (<T>) həmişə modifikatorlardan (public static) sonra, qaytarış tipindən (return type) dərhal əvvəl yazılmalıdır.',
+        optionExplanations: [
+          'Yanlışdır — <T> public və static arasına girə bilməz.',
+          'Doğrudur — public static <T> T identity(T t) düzgün sintaksisdir.',
+          'Yanlışdır — Tip parametri return type-dan sonra yazıla bilməz.',
+          'Yanlışdır — Wildcard (?) tip parametri elanında istifadə edilə bilməz.',
+          'Yanlışdır — T elan olunmadığı üçün kompilyasiya olunmur.'
+        ]
+      },
+      {
+        id: 42, level: 5, multi: false,
+        prompt: 'What is the result of the following code?',
+        code: `1: public record Hello<T>(T t) {
+2:    public Hello(T t) { this.t = t; }
+3:    private <T> void println(T message) {
+4:       System.out.print(t + "-" + message);
+5:    }
+6:    public static void main(String[] args) {
+7:       new Hello<String>("hi").println(1);
+8:       new Hello("hola").println(true);
+9:    }
+10: }`,
+        options: ['hi-1hola-true', 'hi-1 followed by a runtime exception.', 'Compiler error on line 3.', 'Compiler error on line 7.', 'Compiler error on line 8.'],
+        correct: [0],
+        explanation: '3-cü sətirdəki <T> metod səviyyəli yeni tip parametridir və sinfin T parametrini gizlədir (shadowing). 7-ci sətirdə sinfin T-si String, metodun T-si Integer olur. 8-ci sətirdə raw Hello("hola") warning verir, amma kompilyasiya olunur.',
+        optionExplanations: [
+          'Doğrudur — 7-ci sətir "hi-1", 8-ci sətir "hola-true" çap edir -> hi-1hola-true.',
+          'Yanlışdır — Heç bir runtime exception yoxdur.',
+          'Yanlışdır — Metod səviyyəli <T> sinif <T>-sini qanuni şəkildə kölgələyə bilər.',
+          'Yanlışdır — Metodun T-si müstəqildir, 1 (Integer) qəbul edir.',
+          'Yanlışdır — Raw type istifadəsi xəbərdarlıqdır, compile error deyil.'
+        ]
+      },
+      {
+        id: 43, level: 5, multi: true,
+        prompt: 'Which of the following lines can be inserted independently to make the code compile? (Choose all that apply.)',
+        code: `class W {}
+class X extends W {}
+class Y extends X {}
+class Z<Y> {
+   // INSERT CODE HERE
+}`,
+        options: ['W w1 = new W();', 'W w2 = new X();', 'W w3 = new Y();', 'Y y1 = new W();', 'Y y2 = null;', 'Y y3 = new Y();'],
+        correct: [0, 1, 4],
+        explanation: 'class Z<Y> elanında Y artıq yuxarıdakı Y sinfi deyil, generic tip parametridir (shadowing). Tip parametri ilə new Y() çağırmaq olmaz, amma Y y2 = null; yazmaq tam qanunidir.',
+        optionExplanations: [
+          'Doğrudur — W adi sinifdir, new W() qanunidir.',
+          'Doğrudur — X W-dan törəyir, W w2 = new X() qanunidir.',
+          'Yanlışdır — Z daxilində Y tip parametridir, new Y() kompilyasiya olunmur.',
+          'Yanlışdır — W obyektini naməlum generic Y tipinə mənimsətmək olmaz.',
+          'Doğrudur — Generic tip parametrinə null mənimsətmək tam qanunidir.',
+          'Yanlışdır — Generic tip parametri ilə konstruktor (new Y()) çağırıla bilməz.'
+        ]
+      },
+      {
+        id: 44, level: 5, multi: true,
+        prompt: 'Which of these statements compile? (Choose all that apply.)',
+        code: null,
+        options: [
+          'HashSet<Number> hs = new HashSet<Integer>();',
+          'HashSet<? super ClassCastException> set = new HashSet<Exception>();',
+          'List<> list = new ArrayList<String>();',
+          'List<Object> values = new HashSet<Object>();',
+          'List<Object> objects = new ArrayList<? extends Object>();',
+          'Map<String, ? extends Number> hm = new HashMap<String, Integer>();'
+        ],
+        correct: [1, 5],
+        explanation: 'Generics invariant-dır (Number != Integer). Diamond operatoru (<>) sol tərəfdə yazıla bilməz. Sağ tərəfdə new ArrayList<? extends ...>() kimi wildcard istifadə edilə bilməz.',
+        optionExplanations: [
+          'Yanlışdır — Generic tiplər tam eyni olmalıdır (wildcard olmadan).',
+          'Doğrudur — Exception ClassCastException-ın üst sinfidir (? super uyğundur).',
+          'Yanlışdır — Diamond operatoru <> yalnız sağ tərəfdə yazıla bilər.',
+          'Yanlışdır — HashSet List deyil.',
+          'Yanlışdır — Obyekt yaradarkən (sağ tərəfdə) wildcard istifadə edilə bilməz.',
+          'Doğrudur — Integer Number-dan törəyir (? extends Number uyğundur).'
+        ]
+      },
+      {
+        id: 45, level: 5, multi: true,
+        prompt: 'Which of these statements can fill in the blank so that the Helper class compiles successfully? (Choose all that apply.)',
+        code: `import java.io.*;
+public class Helper {
+   public static <U extends Exception> void printException(U u) {
+      System.out.println(u.getMessage());
+   }
+   public static void main(String[] args) {
+      Helper._____________________________________;
+   }
+}`,
+        options: [
+          'printException(new FileNotFoundException("A"))',
+          'printException(new Exception("B"))',
+          '<Throwable>printException(new Exception("C"))',
+          '<NullPointerException>printException(new NullPointerException("D"))',
+          'printException(new Throwable("E"))',
+          '<Exception>printException(new IOException("F"))'
+        ],
+        correct: [0, 1, 3, 5],
+        explanation: 'U tip parametri Exception və ya onun alt sinfi olmalıdır (Throwable olmaz). Explicit tip parametri <Exception> verilib arqument kimi alt sinif (IOException) ötürmək polimorfizm səbəbindən tam qanunidir.',
+        optionExplanations: [
+          'Doğrudur — FileNotFoundException Exception-ın alt sinfidir.',
+          'Doğrudur — Exception sərhədə uyğundur.',
+          'Yanlışdır — Throwable Exception-ın üst sinfidir, <U extends Exception> şərtini pozur.',
+          'Doğrudur — NullPointerException Exception-ın alt sinfidir.',
+          'Yanlışdır — Throwable Exception deyil.',
+          'Doğrudur — U=Exception olur, IOException isə Exception olduğu üçün qəbul edilir.'
+        ]
+      },
+      {
+        id: 46, level: 5, multi: true,
+        prompt: 'Which of the following method signatures are valid overrides of hairy() in Alpaca? (Choose all that apply.)',
+        code: `import java.util.*;
+public class Alpaca {
+   public List<String> hairy(List<String> list) { return null; }
+}`,
+        options: [
+          'public List<String> hairy(List<CharSequence> list) { return null; }',
+          'public List<String> hairy(List<String> list) { return null; }',
+          'public List<CharSequence> hairy(List<String> list) { return null; }',
+          'public ArrayList<String> hairy(List<String> list) { return null; }',
+          'public List<String> hairy(ArrayList<String> list) { return null; }'
+        ],
+        correct: [1, 3],
+        explanation: 'Override zamanı parametr tipi tam eyni (List<String>) olmalıdır (əks halda type erasure ilə toqquşur). Qaytarış tipində kolleksiya növü kovariant ola bilər (ArrayList extends List), amma generic parametr tam eyni (<String>) qalmalıdır.',
+        optionExplanations: [
+          'Yanlışdır — Type erasure sonrası hər ikisi hairy(List) olur, amma generic fərqli olduğu üçün compile error verir.',
+          'Doğrudur — Tam eyni imza, etibarlı override-dır.',
+          'Yanlışdır — Generic qaytarış tipi kovariant deyil (List<CharSequence> != List<String>).',
+          'Doğrudur — ArrayList<String> List<String>-in alt tipidir, kovariant qaytarış tipi qanunidir.',
+          'Yanlışdır — Parametr tipi fərqlidir (ArrayList vs List), bu override yox, overload-dur.'
+        ]
+      },
+      {
+        id: 47, level: 5, multi: true,
+        prompt: 'Which of the following are true? (Choose all that apply.)',
+        code: `12: List<?> q = List.of("mouse", "parrot");
+13: var v = List.of("mouse", "parrot");
+14: q.removeIf(String::isEmpty);
+15: q.removeIf(s -> s.length() == 4);
+16: v.removeIf(String::isEmpty);
+17: v.removeIf(s -> s.length() == 4);`,
+        options: [
+          'Exactly one line contains a compiler error.',
+          'Exactly two lines contain a compiler error.',
+          'Exactly three lines contain a compiler error.',
+          'If compiler errors are removed, the code runs without exception.',
+          'If compiler errors are removed, the code throws an exception at runtime.'
+        ],
+        correct: [1, 4],
+        explanation: 'q-nun tipi List<?> olduğu üçün onun elementləri Object kimi qəbul edilir; Object-də isEmpty() və length() yoxdur (14 və 15-ci sətirlər compile error). v isə List<String>-dir (16 və 17 kompilyasiya olunur), amma List.of() immutable olduğu üçün 16-cı sətir runtime-da UnsupportedOperationException atır.',
+        optionExplanations: [
+          'Yanlışdır — İki sətir (14 və 15) kompilyasiya olunmur.',
+          'Doğrudur — 14 və 15-ci sətirlər compile error verir.',
+          'Yanlışdır — 16 və 17-ci sətirlər tam kompilyasiya olunur.',
+          'Yanlışdır — List.of() immutable olduğu üçün removeIf() runtime-da exception atır.',
+          'Doğrudur — 14 və 15 silinsə, 16-cı sətir UnsupportedOperationException atır.'
+        ]
+      },
+      {
+        id: 48, level: 5, multi: true,
+        prompt: 'Given class A {}, class B extends A {}, class C extends B {}, which snippets compile? (Choose all that apply.)',
+        code: null,
+        options: [
+          'List<? extends B> l1 = new ArrayList<C>(); l1.add(new C());',
+          'List<? super B> l2 = new ArrayList<A>(); l2.add(new C());',
+          'List<? super B> l3 = new ArrayList<A>(); l3.add(new A());',
+          'List<? super B> l4 = new ArrayList<Object>(); l4.add(new B());',
+          'List<? extends A> l5 = new ArrayList<C>(); A a = l5.get(0);'
+        ],
+        correct: [1, 3, 4],
+        explanation: 'Upper-bounded (? extends) siyahıya (null istisna) heç nə əlavə etmək olmaz, amma oxumaq olar. Lower-bounded (? super B) siyahıya isə B və B-nin alt siniflərini (C) əlavə etmək olar, amma üst sinif (A) əlavə etmək olmaz.',
+        optionExplanations: [
+          'Yanlışdır — ? extends B siyahısına add() etmək kompilyasiya olunmur.',
+          'Doğrudur — C bir B-dir, ? super B siyahısına əlavə etmək təhlükəsizdir.',
+          'Yanlışdır — Siyahı List<B> ola bilərdi, ora A qoymaq olmaz (compile error).',
+          'Doğrudur — Object B-nin üst sinfidir, ora B əlavə etmək olar.',
+          'Doğrudur — ? extends A siyahısından oxunan hər element mütləq A-dır.'
+        ]
+      },
+      {
+        id: 49, level: 5, multi: false,
+        prompt: 'What is the result of compiling the following class?',
+        code: `public class LongTailAnimal {
+   protected void chew(List<Object> input) {}
+   protected void chew(List<Double> input) {}
+}`,
+        options: [
+          'Compiles without error.',
+          'Does not compile due to duplicate method after type erasure.',
+          'Compiles with an unchecked warning.',
+          'Does not compile because Double does not extend Object.'
+        ],
+        correct: [1],
+        explanation: 'Type erasure zamanı həm List<Object>, həm də List<Double> sadəcə List tipinə çevrilir. Eyni sinifdə eyni imzalı iki chew(List) metodu ola bilməz.',
+        optionExplanations: [
+          'Yanlışdır — Type erasure səbəbindən kompilyasiya xətası verir.',
+          'Doğrudur — Hər iki metod erasure sonrası chew(List) olur və toqquşur.',
+          'Yanlışdır — Xəbərdarlıq deyil, birbaşa compile error-dur.',
+          'Yanlışdır — Double Object-dən törəyir, problem type erasure-dir.'
+        ]
+      },
+      {
+        id: 50, level: 5, multi: true,
+        prompt: 'Which of the following method declarations compile? (Choose all that apply.)',
+        code: `class A {}
+class B extends A {}`,
+        options: [
+          '<T> T first(List<? extends T> list) { return list.get(0); }',
+          '<T> <? extends T> second(List<? extends T> list) { return list.get(0); }',
+          'void third(List<? super B> list) {}',
+          '<X> void fourth(List<X super B> list) {}',
+          '<T extends A> void fifth(List<T> list) {}'
+        ],
+        correct: [0, 2, 4],
+        explanation: 'Wildcard (?) qaytarış tipinin özü kimi (<T> <? extends T>) və ya tip parametri adı ilə qarışdırılaraq (X super B) yazıla bilməz.',
+        optionExplanations: [
+          'Doğrudur — Metod T tipini qaytarır, list.get(0) isə T-nin alt tipidir.',
+          'Yanlışdır — Qaytarış tipi kimi wildcard (? extends T) yazmaq olmaz.',
+          'Doğrudur — Standart lower-bounded wildcard parametri.',
+          'Yanlışdır — super yalnız wildcard (?) ilə işlənir, X super B sintaksisi yoxdur.',
+          'Doğrudur — Bounded type parameter (<T extends A>) tam qanunidir.'
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // 2. APPLICATION STATE & LOCALSTORAGE PERSISTENCE
+    // =========================================================================
+    const STORAGE_KEY = 'ocp_ch9_exam_state_v2';
+
+    // Default Chapter 9 wrapper around LEVELS & QUESTIONS
+    const DEFAULT_CHAPTER = {
+      id: 'ch9',
+      title: 'Chapter 9 — Collections & Generics',
+      description: 'List, Set, Queue, Deque, Map, Comparable/Comparator, Java 21 Sequenced Collections, Generics & Wildcards',
+      builtIn: true,
+      levels: LEVELS,
+      questions: QUESTIONS
+    };
+
+    let settings = {
+      defaultDuration: 15, // minutes (0 = unlimited)
+      dailyGoal: 20,       // daily question goal
+      showLineNumbers: true,
+      darkMode: false
+    };
+
+    let history = [];        // { id, chapterId, chapterTitle, levelId, score, wrong, unanswered, total, pct, passed, date, timeSpentSec }
+    let dailyActivity = {};  // { 'YYYY-MM-DD': { solved, correct, timeSec } }
+    let topicStats = {};     // { 'Topic Name': { solved, correct } }
+    let customChapters = []; // User-imported chapters via JSON
+
+    let state = {
+      view: 'home', // 'home' | 'exam' | 'results' | 'stats' | 'database' | 'about' | 'settings'
+      selectedDuration: 15,
+      activeChapterId: 'ch9',
+      activeLevelId: null,
+      activeQuestions: [], // Supports both full level & retry-wrong mode
+      isRetryMode: false,
+      currentQIndex: 0,
+      userAnswers: {}, // { qIndex: [optionIdx, ...] }
+      flagged: {},     // { qIndex: boolean }
+      timerInterval: null,
+      secondsRemaining: 0,
+      secondsElapsed: 0,
+      examLocked: false,
+      reviewFilter: 'all', // 'all' | 'wrong' | 'correct' | 'unanswered'
+      openAccordions: {},  // { qIndex: boolean }
+      importStatus: null   // { type: 'success'|'error', text: string }
+    };
+
+    function getAllChapters() {
+      return [DEFAULT_CHAPTER, ...customChapters];
+    }
+
+    function getChapterById(chId) {
+      return getAllChapters().find(c => c.id === chId) || DEFAULT_CHAPTER;
+    }
+
+    function getTodayKey() {
+      const d = new Date();
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, '0');
+      const day = String(d.getDate()).padStart(2, '0');
+      return `${y}-${m}-${day}`;
+    }
+
+    function getDateKeyOffset(daysAgo) {
+      const d = new Date();
+      d.setDate(d.getDate() - daysAgo);
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, '0');
+      const day = String(d.getDate()).padStart(2, '0');
+      return `${y}-${m}-${day}`;
+    }
+
+    function loadStorage() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('ocp_ch9_exam_state_v1');
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed.settings) settings = { ...settings, ...parsed.settings };
+          if (Array.isArray(parsed.history)) history = parsed.history;
+          if (parsed.dailyActivity && typeof parsed.dailyActivity === 'object') dailyActivity = parsed.dailyActivity;
+          if (parsed.topicStats && typeof parsed.topicStats === 'object') topicStats = parsed.topicStats;
+          if (Array.isArray(parsed.customChapters)) customChapters = parsed.customChapters;
+        }
+        state.selectedDuration = settings.defaultDuration;
+        applyTheme();
+      } catch (e) {
+        console.error('Storage load error:', e);
+      }
+    }
+
+    function saveStorage() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          settings,
+          history,
+          dailyActivity,
+          topicStats,
+          customChapters
+        }));
+      } catch (e) {
+        console.error('Storage save error:', e);
+      }
+    }
+
+    // =========================================================================
+    // 3. UTILITIES: SYNTAX HIGHLIGHTING, TIME FORMAT, THEME, MODAL
+    // =========================================================================
+    function escapeHtml(str) {
+      return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+
+    function highlightJava(code) {
+      if (!code) return '';
+      const lines = code.split('\n');
+      const kwRegex = /\b(public|private|protected|static|final|class|record|interface|extends|implements|new|return|void|var|if|else|for|while|import|null|true|false|int|boolean|super)\b/g;
+      const typeRegex = /\b(String|Integer|Double|Long|Number|Object|Character|List|ArrayList|LinkedList|Set|HashSet|LinkedHashSet|TreeSet|Queue|Deque|ArrayDeque|Map|HashMap|LinkedHashMap|TreeMap|SequencedCollection|SequencedSet|SequencedMap|Collection|Collections|Comparator|Comparable|Arrays|BiFunction|Exception|RuntimeException|IOException|FileNotFoundException|NullPointerException|ClassCastException|IllegalArgumentException|Throwable|CharSequence|Sorted|Platypus|Rabbit|Hello|Helper|Alpaca|LongTailAnimal|MyComparator)\b/g;
+
+      return lines.map((line, idx) => {
+        let escaped = escapeHtml(line);
+        // Protect strings and comments via simple token pass
+        const tokens = [];
+        escaped = escaped.replace(/(\/\/.*$|&quot;[^&]*?&quot;|"[^"]*?"|'[^']*?')/g, (m) => {
+          const isComment = m.startsWith('//');
+          const cls = isComment ? 'tok-com' : 'tok-str';
+          tokens.push(`<span class="${cls}">${m}</span>`);
+          return `___TOK${tokens.length - 1}___`;
+        });
+        escaped = escaped.replace(kwRegex, '<span class="tok-kw">$1</span>');
+        escaped = escaped.replace(typeRegex, '<span class="tok-type">$1</span>');
+        escaped = escaped.replace(/\b(\d+)\b/g, '<span class="tok-num">$1</span>');
+        escaped = escaped.replace(/___TOK(\d+)___/g, (_, i) => tokens[Number(i)]);
+
+        const lineNumHtml = settings.showLineNumbers
+          ? `<span class="select-none inline-block w-7 text-right pr-3 text-slate-400 dark:text-slate-600 text-xs">${idx + 1}</span>`
+          : '';
+        return `<div class="leading-relaxed">${lineNumHtml}<span>${escaped || ' '}</span></div>`;
+      }).join('');
+    }
+
+    function formatTime(totalSec) {
+      const hrs = Math.floor(totalSec / 3600);
+      const mins = Math.floor((totalSec % 3600) / 60);
+      const secs = totalSec % 60;
+      const pad = n => String(n).padStart(2, '0');
+      return `${pad(hrs)}:${pad(mins)}:${pad(secs)}`;
+    }
+
+    function applyTheme() {
+      const html = document.documentElement;
+      if (settings.darkMode) html.classList.add('dark');
+      else html.classList.remove('dark');
+    }
+
+    function toggleTheme() {
+      settings.darkMode = !settings.darkMode;
+      applyTheme();
+      saveStorage();
+      if (state.view === 'settings') render();
+    }
+
+    function toggleMobileSidebar(show) {
+      const sb = document.getElementById('sidebar');
+      const bd = document.getElementById('mobile-backdrop');
+      if (show) {
+        sb.classList.remove('-translate-x-full');
+        bd.classList.remove('hidden');
+      } else {
+        sb.classList.add('-translate-x-full');
+        bd.classList.add('hidden');
+      }
+    }
+
+    function toggleScratchpad() {
+      const el = document.getElementById('scratchpad-panel');
+      el.classList.toggle('hidden');
+      el.classList.toggle('flex');
+    }
+
+    function clearScratchpad() {
+      document.getElementById('scratchpad-text').value = '';
+    }
+
+    function showModal({ title, body, actions }) {
+      const modal = document.getElementById('custom-modal');
+      document.getElementById('modal-title').textContent = title;
+      document.getElementById('modal-body').textContent = body;
+      const actEl = document.getElementById('modal-actions');
+      actEl.innerHTML = '';
+      actions.forEach(a => {
+        const btn = document.createElement('button');
+        btn.textContent = a.label;
+        btn.className = a.className;
+        btn.onclick = () => {
+          closeModal();
+          if (a.onClick) a.onClick();
+        };
+        actEl.appendChild(btn);
+      });
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeModal() {
+      const modal = document.getElementById('custom-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    // =========================================================================
+    // 4. NAVIGATION & EXAM LIFECYCLE
+    // =========================================================================
+    function navigateTo(view) {
+      toggleMobileSidebar(false);
+      if (state.view === 'exam' && !state.examLocked && view !== 'exam') {
+        showModal({
+          title: 'İmtahandan çıxmaq istəyirsiniz?',
+          body: 'Hazırda aktiv imtahan gedir. Çıxsanız cari cavablarınız yadda saxlanmayacaq.',
+          actions: [
+            { label: 'Davam et', className: 'px-4 py-2 rounded-xl text-sm font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700' },
+            { label: 'Çıx', className: 'px-4 py-2 rounded-xl text-sm font-medium bg-rose-600 text-white hover:bg-rose-700', onClick: () => { stopTimer(); state.view = view; render(); } }
+          ]
+        });
+        return;
+      }
+      stopTimer();
+      state.view = view;
+      render();
+    }
+
+    function updateSidebarActive() {
+      const activeKey = (state.view === 'exam' || state.view === 'results') ? 'home' : state.view;
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        const isActive = btn.dataset.nav === activeKey;
+        if (isActive) {
+          btn.className = 'nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold bg-slate-100 dark:bg-slate-800 text-slate-900 dark:text-white transition-colors';
+        } else {
+          btn.className = 'nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800/50 hover:text-slate-900 dark:hover:text-white transition-colors';
+        }
+      });
+      document.querySelectorAll('.mnav-btn').forEach(btn => {
+        const isActive = btn.dataset.mnav === activeKey;
+        if (isActive) {
+          btn.className = 'mnav-btn flex flex-col items-center justify-center gap-0.5 min-w-[64px] py-1.5 rounded-xl text-[11px] font-bold text-navy-900 dark:text-blue-400 bg-slate-100 dark:bg-slate-800/80';
+        } else {
+          btn.className = 'mnav-btn flex flex-col items-center justify-center gap-0.5 min-w-[64px] py-1.5 rounded-xl text-[11px] font-medium text-slate-500 dark:text-slate-400';
+        }
+      });
+    }
+
+    function getLevelQuestions(chapterId, levelId) {
+      const ch = getChapterById(chapterId);
+      return ch.questions.filter(q => q.level === levelId);
+    }
+
+    function setActiveChapter(chId) {
+      state.activeChapterId = chId;
+      render();
+    }
+
+    function setDuration(mins) {
+      state.selectedDuration = mins;
+      render();
+    }
+
+    function startExam(levelId, chapterId = state.activeChapterId, customQuestions = null) {
+      stopTimer();
+      state.activeChapterId = chapterId;
+      state.activeLevelId = levelId;
+      state.isRetryMode = Array.isArray(customQuestions);
+      state.activeQuestions = customQuestions ? customQuestions : getLevelQuestions(chapterId, levelId);
+      state.currentQIndex = 0;
+      state.userAnswers = {};
+      state.flagged = {};
+      state.examLocked = false;
+      state.secondsElapsed = 0;
+      state.secondsRemaining = state.selectedDuration * 60;
+      state.reviewFilter = 'all';
+      state.openAccordions = {};
+      state.view = 'exam';
+
+      state.timerInterval = setInterval(() => {
+        state.secondsElapsed++;
+        if (state.selectedDuration > 0) {
+          state.secondsRemaining--;
+          updateTimerDisplay();
+          if (state.secondsRemaining <= 0) {
+            finishExam(true);
+          }
+        } else {
+          updateTimerDisplay();
+        }
+      }, 1000);
+
+      render();
+    }
+
+    function retryWrongQuestions() {
+      const wrongQs = state.activeQuestions.filter((q, idx) => {
+        const res = evaluateQuestion(q, state.userAnswers[idx]);
+        return res === 'wrong' || res === 'unanswered';
+      });
+      if (wrongQs.length === 0) return;
+      startExam(state.activeLevelId, state.activeChapterId, wrongQs);
+    }
+
+    function stopTimer() {
+      if (state.timerInterval) {
+        clearInterval(state.timerInterval);
+        state.timerInterval = null;
+      }
+    }
+
+    function updateTimerDisplay() {
+      const el = document.getElementById('exam-timer');
+      if (!el) return;
+      if (state.selectedDuration === 0) {
+        el.textContent = formatTime(state.secondsElapsed);
+        return;
+      }
+      el.textContent = formatTime(Math.max(0, state.secondsRemaining));
+      el.classList.remove('text-slate-700', 'dark:text-slate-200', 'text-amber-600', 'dark:text-amber-400', 'text-rose-600', 'dark:text-rose-400');
+      if (state.secondsRemaining <= 30) {
+        el.classList.add('text-rose-600', 'dark:text-rose-400');
+      } else if (state.secondsRemaining <= 120) {
+        el.classList.add('text-amber-600', 'dark:text-amber-400');
+      } else {
+        el.classList.add('text-slate-700', 'dark:text-slate-200');
+      }
+    }
+
+    function selectOption(qIdx, optIdx, isMulti) {
+      if (state.examLocked) return;
+      const current = state.userAnswers[qIdx] || [];
+      if (isMulti) {
+        if (current.includes(optIdx)) {
+          const next = current.filter(i => i !== optIdx);
+          if (next.length === 0) delete state.userAnswers[qIdx];
+          else state.userAnswers[qIdx] = next.sort((a, b) => a - b);
+        } else {
+          state.userAnswers[qIdx] = [...current, optIdx].sort((a, b) => a - b);
+        }
+      } else {
+        state.userAnswers[qIdx] = [optIdx];
+      }
+      render();
+    }
+
+    function toggleFlag(qIdx) {
+      state.flagged[qIdx] = !state.flagged[qIdx];
+      render();
+    }
+
+    function goToQuestion(idx) {
+      state.currentQIndex = idx;
+      render();
+    }
+
+    function evaluateQuestion(q, userSel) {
+      if (!userSel || userSel.length === 0) return 'unanswered';
+      if (userSel.length !== q.correct.length) return 'wrong';
+      const sortedUser = [...userSel].sort((a, b) => a - b);
+      const sortedCorr = [...q.correct].sort((a, b) => a - b);
+      for (let i = 0; i < sortedCorr.length; i++) {
+        if (sortedUser[i] !== sortedCorr[i]) return 'wrong';
+      }
+      return 'correct';
+    }
+
+    function requestFinishExam() {
+      const qs = state.activeQuestions;
+      const unansweredCount = qs.filter((_, i) => !state.userAnswers[i] || state.userAnswers[i].length === 0).length;
+      if (unansweredCount > 0) {
+        showModal({
+          title: 'İmtahanı bitirmək istəyirsiniz?',
+          body: `Hələ ${unansweredCount} cavablandırılmamış sualınız var. İmtahanı bitirsəniz yalnız cavablandırdığınız suallar qiymətləndiriləcək.`,
+          actions: [
+            { label: 'Geri qayıt', className: 'px-4 py-2 rounded-xl text-sm font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700' },
+            { label: 'İmtahanı Bitir', className: 'px-4 py-2 rounded-xl text-sm font-semibold bg-navy-900 dark:bg-blue-600 text-white hover:opacity-90', onClick: () => finishExam(false) }
+          ]
+        });
+      } else {
+        finishExam(false);
+      }
+    }
+
+    function finishExam(byTimeout) {
+      stopTimer();
+      state.examLocked = true;
+      const qs = state.activeQuestions;
+      const ch = getChapterById(state.activeChapterId);
+      const lvlObj = ch.levels.find(l => l.id === state.activeLevelId);
+      const topicName = (lvlObj && lvlObj.tag) ? lvlObj.tag : `Level ${state.activeLevelId}`;
+
+      let correctCount = 0;
+      let wrongCount = 0;
+      let unansweredCount = 0;
+
+      qs.forEach((q, idx) => {
+        const res = evaluateQuestion(q, state.userAnswers[idx]);
+        if (res === 'correct') correctCount++;
+        else if (res === 'wrong') wrongCount++;
+        else unansweredCount++;
+
+        // Track topic stats for answered questions
+        if (res !== 'unanswered') {
+          const tKey = q.topic || topicName;
+          if (!topicStats[tKey]) topicStats[tKey] = { solved: 0, correct: 0 };
+          topicStats[tKey].solved++;
+          if (res === 'correct') topicStats[tKey].correct++;
+        }
+      });
+
+      const answeredTotal = correctCount + wrongCount;
+      const todayKey = getTodayKey();
+      if (!dailyActivity[todayKey]) dailyActivity[todayKey] = { solved: 0, correct: 0, timeSec: 0 };
+      dailyActivity[todayKey].solved += answeredTotal;
+      dailyActivity[todayKey].correct += correctCount;
+      dailyActivity[todayKey].timeSec += state.secondsElapsed;
+
+      const pct = qs.length ? Math.round((correctCount / qs.length) * 100) : 0;
+      const passed = pct >= 68;
+
+      if (!state.isRetryMode) {
+        history.unshift({
+          id: Date.now(),
+          chapterId: state.activeChapterId,
+          chapterTitle: ch.title,
+          levelId: state.activeLevelId,
+          score: correctCount,
+          wrong: wrongCount,
+          unanswered: unansweredCount,
+          total: qs.length,
+          pct,
+          passed,
+          timeSpentSec: state.secondsElapsed,
+          date: new Date().toLocaleString('az-AZ', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' })
+        });
+      }
+      saveStorage();
+
+      state.view = 'results';
+      render();
+
+      if (byTimeout) {
+        showModal({
+          title: 'Vaxt bitdi!',
+          body: 'Seçdiyiniz imtahan müddəti tamamlandı. Suallar kilidləndi və yalnız cavablandırdığınız suallar hesablandı.',
+          actions: [
+            { label: 'Nəticələrə bax', className: 'px-4 py-2 rounded-xl text-sm font-semibold bg-navy-900 dark:bg-blue-600 text-white' }
+          ]
+        });
+      }
+    }
+
+    function toggleAccordion(idx) {
+      state.openAccordions[idx] = !state.openAccordions[idx];
+      const content = document.getElementById(`acc-content-${idx}`);
+      const icon = document.getElementById(`acc-icon-${idx}`);
+      const label = document.getElementById(`acc-label-${idx}`);
+      if (content) {
+        content.classList.toggle('open', !!state.openAccordions[idx]);
+      }
+      if (icon) {
+        icon.style.transform = state.openAccordions[idx] ? 'rotate(180deg)' : 'rotate(0deg)';
+      }
+      if (label) {
+        label.textContent = state.openAccordions[idx] ? 'Bağla' : 'İzahı aç';
+      }
+    }
+
+    function toggleAllAccordions(openAll) {
+      const qs = state.activeQuestions;
+      qs.forEach((_, idx) => {
+        state.openAccordions[idx] = openAll;
+      });
+      render();
+    }
+
+    function setReviewFilter(f) {
+      state.reviewFilter = f;
+      render();
+    }
+
+    // =========================================================================
+    // 5. VIEW RENDERERS
+    // =========================================================================
+    function render() {
+      updateSidebarActive();
+      const main = document.getElementById('app-main');
+      if (state.view === 'home') main.innerHTML = renderHome();
+      else if (state.view === 'exam') main.innerHTML = renderExam();
+      else if (state.view === 'results') main.innerHTML = renderResults();
+      else if (state.view === 'stats') main.innerHTML = renderStats();
+      else if (state.view === 'database') main.innerHTML = renderDatabase();
+      else if (state.view === 'settings') main.innerHTML = renderSettings();
+      else if (state.view === 'about') main.innerHTML = renderAbout();
+    }
+
+    function getBestScoreForLevel(chapterId, levelId) {
+      const attempts = history.filter(h => (h.chapterId || 'ch9') === chapterId && h.levelId === levelId);
+      if (!attempts.length) return null;
+      return Math.max(...attempts.map(a => a.pct));
+    }
+
+    function renderHome() {
+      const chapters = getAllChapters();
+      const activeCh = getChapterById(state.activeChapterId);
+      const durations = [
+        { val: 10, label: '10 dəq' },
+        { val: 15, label: '15 dəq' },
+        { val: 20, label: '20 dəq' },
+        { val: 30, label: '30 dəq' },
+        { val: 0, label: 'Limitsiz' }
+      ];
+
+      const todaySolved = (dailyActivity[getTodayKey()] && dailyActivity[getTodayKey()].solved) || 0;
+      const goalPct = Math.min(100, Math.round((todaySolved / settings.dailyGoal) * 100));
+
+      const chapterTabsHtml = chapters.length > 1 ? `
+        <div class="flex flex-wrap items-center gap-2">
+          ${chapters.map(ch => `
+            <button onclick="setActiveChapter('${ch.id}')" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition-colors ${ch.id === activeCh.id
+              ? 'bg-navy-900 dark:bg-blue-600 text-white border-navy-900 dark:border-blue-600'
+              : 'bg-white dark:bg-[#111827] text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-800 hover:border-slate-300'}">
+              ${escapeHtml(ch.title)}
+            </button>
+          `).join('')}
+        </div>
+      ` : '';
+
+      const levelCards = activeCh.levels.map(lvl => {
+        const qCount = activeCh.questions.filter(q => q.level === lvl.id).length;
+        const best = getBestScoreForLevel(activeCh.id, lvl.id);
+        const bestBadge = best !== null
+          ? `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold ${best >= 68 ? 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300 border border-emerald-200/70 dark:border-emerald-800' : 'bg-amber-50 text-amber-700 dark:bg-amber-950/60 dark:text-amber-300 border border-amber-200/70 dark:border-amber-800'}">Ən yaxşı: ${best}%</span>`
+          : `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-slate-100 text-slate-500 dark:bg-slate-800 dark:text-slate-400">Hələ işlənməyib</span>`;
+
+        return `
+          <div class="bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 rounded-2xl p-5 flex flex-col justify-between shadow-[0_1px_2px_rgba(15,23,42,0.03)] hover:border-slate-300 dark:hover:border-slate-700 transition-all">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <div class="flex items-center gap-2">
+                  <span class="px-2.5 py-1 rounded-lg text-xs font-bold bg-navy-900 dark:bg-blue-600 text-white">Level ${lvl.id}</span>
+                  <span class="text-xs font-medium text-slate-500 dark:text-slate-400">${qCount} sual</span>
+                </div>
+                ${bestBadge}
+              </div>
+              <h3 class="text-base font-bold text-slate-900 dark:text-white leading-snug">${escapeHtml(lvl.title)}</h3>
+              <p class="mt-1.5 text-xs text-slate-500 dark:text-slate-400 leading-relaxed">${escapeHtml(lvl.subtitle || '')}</p>
+            </div>
+            <div class="mt-5 pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between">
+              <span class="text-[11px] font-medium uppercase tracking-wider text-slate-400 dark:text-slate-500">${escapeHtml(lvl.tag || '')}</span>
+              <button onclick="startExam(${lvl.id}, '${activeCh.id}')" class="inline-flex items-center gap-1.5 px-4 py-2.5 min-h-[40px] rounded-xl text-sm font-semibold bg-navy-900 dark:bg-blue-600 text-white hover:bg-navy-800 dark:hover:bg-blue-500 transition-colors">
+                <span>Başla</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg>
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      return `
+        <div class="space-y-6">
+          <!-- Compact Daily Goal Strip -->
+          <div class="bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-[0_1px_2px_rgba(15,23,42,0.03)]">
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center justify-between text-xs font-semibold mb-1.5">
+                <span class="text-slate-700 dark:text-slate-200">Bugünkü Hədəf: <span class="text-blue-600 dark:text-blue-400">${todaySolved} / ${settings.dailyGoal} sual</span></span>
+                <span class="text-slate-500 dark:text-slate-400">${goalPct}%</span>
+              </div>
+              <div class="w-full h-2 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
+                <div class="h-full rounded-full ${goalPct >= 100 ? 'bg-emerald-500' : 'bg-blue-600'} transition-all duration-300" style="width: ${goalPct}%"></div>
+              </div>
+            </div>
+            <div class="flex flex-wrap items-center gap-1.5 bg-slate-100 dark:bg-slate-800/80 p-1 rounded-xl shrink-0">
+              ${durations.map(d => `
+                <button onclick="setDuration(${d.val})" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition-all ${state.selectedDuration === d.val ? 'bg-white dark:bg-slate-700 text-slate-900 dark:text-white shadow-sm' : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'}">
+                  ${d.label}
+                </button>
+              `).join('')}
+            </div>
+          </div>
+
+          ${chapterTabsHtml}
+
+          <!-- Levels Grid -->
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <h2 class="text-sm font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">${escapeHtml(activeCh.title)} (${activeCh.questions.length} Sual)</h2>
+              <span class="text-xs text-slate-500 dark:text-slate-400">Keçid balı: <strong class="text-slate-800 dark:text-slate-200">68%</strong></span>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+              ${levelCards}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderExam() {
+      const qs = state.activeQuestions;
+      const q = qs[state.currentQIndex];
+      const userSel = state.userAnswers[state.currentQIndex] || [];
+      const letters = ['A', 'B', 'C', 'D', 'E', 'F', 'G'];
+      const isFlagged = !!state.flagged[state.currentQIndex];
+
+      const timerText = state.selectedDuration === 0
+        ? formatTime(state.secondsElapsed)
+        : formatTime(Math.max(0, state.secondsRemaining));
+
+      const timerColorClass = state.selectedDuration > 0 && state.secondsRemaining <= 30
+        ? 'text-rose-600 dark:text-rose-400'
+        : state.selectedDuration > 0 && state.secondsRemaining <= 120
+          ? 'text-amber-600 dark:text-amber-400'
+          : 'text-slate-700 dark:text-slate-200';
+
+      const optionsHtml = q.options.map((opt, idx) => {
+        const selected = userSel.includes(idx);
+        const shapeClass = q.multi ? 'rounded-md' : 'rounded-full';
+        return `
+          <button onclick="selectOption(${state.currentQIndex}, ${idx}, ${q.multi})" class="w-full min-h-[48px] text-left p-3.5 rounded-xl border transition-all flex items-start gap-3.5 group ${selected
+            ? 'border-blue-600 bg-blue-50/60 dark:bg-blue-950/30 dark:border-blue-500'
+            : 'border-slate-200 dark:border-slate-700/80 bg-white dark:bg-slate-900/40 hover:border-slate-300 dark:hover:border-slate-600'}">
+            <span class="mt-0.5 w-5 h-5 shrink-0 border-2 ${shapeClass} flex items-center justify-center transition-colors ${selected
+              ? 'border-blue-600 bg-blue-600 text-white'
+              : 'border-slate-300 dark:border-slate-600 group-hover:border-slate-400'}">
+              ${selected ? (q.multi
+                ? '<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg>'
+                : '<span class="w-2 h-2 rounded-full bg-white"></span>') : ''}
+            </span>
+            <span class="text-xs font-bold px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 shrink-0 mt-0.5">${letters[idx]}</span>
+            <span class="text-sm text-slate-800 dark:text-slate-200 leading-relaxed font-mono sm:font-sans break-words">${escapeHtml(opt)}</span>
+          </button>
+        `;
+      }).join('');
+
+      const navGridHtml = qs.map((_, idx) => {
+        const isCurrent = idx === state.currentQIndex;
+        const isAnswered = state.userAnswers[idx] && state.userAnswers[idx].length > 0;
+        const flagged = !!state.flagged[idx];
+
+        let cls = 'bg-white dark:bg-slate-800/60 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:border-slate-300';
+        if (isCurrent) {
+          cls = 'bg-navy-900 dark:bg-blue-600 border-navy-900 dark:border-blue-600 text-white shadow-sm';
+        } else if (isAnswered) {
+          cls = 'bg-blue-50 dark:bg-blue-950/50 border-blue-200 dark:border-blue-800 text-blue-700 dark:text-blue-300 font-semibold';
+        }
+
+        return `
+          <button onclick="goToQuestion(${idx})" class="relative h-10 rounded-xl border text-sm font-medium transition-all flex items-center justify-center ${cls}">
+            ${idx + 1}
+            ${flagged ? '<span class="absolute top-1 right-1 w-2 h-2 rounded-full bg-amber-500"></span>' : ''}
+          </button>
+        `;
+      }).join('');
+
+      const answeredCount = qs.filter((_, i) => state.userAnswers[i] && state.userAnswers[i].length > 0).length;
+
+      return `
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+          <!-- LEFT: MAIN QUESTION CARD -->
+          <div class="lg:col-span-8 bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 rounded-2xl p-5 sm:p-6 shadow-[0_1px_3px_rgba(15,23,42,0.03)]">
+            <!-- Top Meta Row -->
+            <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-100 dark:border-slate-800">
+              <div class="flex items-center gap-2.5 flex-wrap">
+                <span class="px-3 py-1 rounded-lg text-xs font-bold bg-navy-900 dark:bg-blue-600 text-white">Level ${state.activeLevelId}</span>
+                <span class="text-slate-300 dark:text-slate-700">|</span>
+                <span class="text-sm font-semibold text-slate-700 dark:text-slate-200">Sual ${state.currentQIndex + 1} / ${qs.length}</span>
+                ${q.multi ? '<span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-amber-50 text-amber-700 dark:bg-amber-950/60 dark:text-amber-300 border border-amber-200/80 dark:border-amber-800">Bir neçə cavab seçin</span>' : ''}
+              </div>
+
+              <div class="flex items-center gap-3">
+                <button onclick="toggleFlag(${state.currentQIndex})" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-medium border transition-colors ${isFlagged ? 'bg-amber-50 border-amber-300 text-amber-700 dark:bg-amber-950/50 dark:border-amber-700 dark:text-amber-300' : 'border-slate-200 dark:border-slate-700 text-slate-500 dark:text-slate-400 hover:text-slate-700'}">
+                  <svg class="w-3.5 h-3.5" fill="${isFlagged ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 3v1.5M3 21v-6m0 0l2.77-.693a9 9 0 016.208.682l.108.054a9 9 0 006.086.71l3.114-.732a48.524 48.524 0 01-.005-10.499l-3.11.732a9 9 0 01-6.085-.711l-.108-.054a9 9 0 00-6.208-.682L3 4.5M3 15V4.5"/></svg>
+                  <span>${isFlagged ? 'İşarələnib' : 'İşarələ'}</span>
+                </button>
+                <div class="inline-flex items-center gap-1.5 font-mono text-sm font-semibold ${timerColorClass}">
+                  <svg class="w-4 h-4 opacity-70" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                  <span id="exam-timer">${timerText}</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Question Prompt -->
+            <div class="mt-5">
+              <p class="text-[15px] font-semibold text-slate-900 dark:text-white leading-relaxed">${escapeHtml(q.prompt)}</p>
+              ${q.code ? `
+                <div class="mt-4 rounded-xl bg-slate-50 dark:bg-[#0B1120] border border-slate-200 dark:border-slate-800 p-4 overflow-x-auto code-block">
+                  ${highlightJava(q.code)}
+                </div>
+              ` : ''}
+            </div>
+
+            <!-- Options -->
+            <div class="mt-5 space-y-2.5">
+              ${optionsHtml}
+            </div>
+
+            <!-- Footer Buttons -->
+            <div class="mt-6 pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-3">
+              <button onclick="goToQuestion(${state.currentQIndex - 1})" ${state.currentQIndex === 0 ? 'disabled' : ''} class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-medium border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 disabled:opacity-40 disabled:pointer-events-none transition-colors">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18"/></svg>
+                <span>Əvvəlki</span>
+              </button>
+
+              ${state.currentQIndex === qs.length - 1 ? `
+                <button onclick="requestFinishExam()" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold bg-emerald-600 hover:bg-emerald-700 text-white transition-colors shadow-sm">
+                  <span>İmtahanı Bitir</span>
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg>
+                </button>
+              ` : `
+                <button onclick="goToQuestion(${state.currentQIndex + 1})" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold bg-navy-900 dark:bg-blue-600 hover:bg-navy-800 dark:hover:bg-blue-500 text-white transition-colors shadow-sm">
+                  <span>Növbəti</span>
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg>
+                </button>
+              `}
+            </div>
+          </div>
+
+          <!-- RIGHT: QUESTION NAVIGATOR SIDEBAR -->
+          <div class="lg:col-span-4 bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-[0_1px_3px_rgba(15,23,42,0.03)]">
+            <div class="flex items-center justify-between mb-4">
+              <h3 class="text-sm font-bold text-slate-900 dark:text-white">Sual Siyahısı</h3>
+              <span class="text-xs font-medium text-slate-500 dark:text-slate-400">${answeredCount} / ${qs.length} cavab</span>
+            </div>
+
+            <div class="grid grid-cols-5 gap-2">
+              ${navGridHtml}
+            </div>
+
+            <div class="mt-5 pt-4 border-t border-slate-100 dark:border-slate-800 space-y-2 text-xs text-slate-600 dark:text-slate-400">
+              <div class="flex items-center gap-2.5"><span class="w-3 h-3 rounded-full bg-navy-900 dark:bg-blue-600"></span><span>Cari sual</span></div>
+              <div class="flex items-center gap-2.5"><span class="w-3 h-3 rounded-full bg-blue-100 dark:bg-blue-900 border border-blue-400"></span><span>Cavablandırılıb</span></div>
+              <div class="flex items-center gap-2.5"><span class="w-3 h-3 rounded-full bg-amber-500"></span><span>İşarələnib</span></div>
+              <div class="flex items-center gap-2.5"><span class="w-3 h-3 rounded-full bg-slate-200 dark:bg-slate-700"></span><span>Hələ cavab verilməyib</span></div>
+            </div>
+
+            <button onclick="requestFinishExam()" class="mt-5 w-full py-2.5 rounded-xl text-sm font-semibold border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors">
+              İmtahanı Bitir
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderResults() {
+      const qs = state.activeQuestions;
+      const ch = getChapterById(state.activeChapterId);
+      const letters = ['A', 'B', 'C', 'D', 'E', 'F', 'G'];
+
+      let correctCount = 0, wrongCount = 0, unansweredCount = 0;
+      const evaluated = qs.map((q, idx) => {
+        const status = evaluateQuestion(q, state.userAnswers[idx]);
+        if (status === 'correct') correctCount++;
+        else if (status === 'wrong') wrongCount++;
+        else unansweredCount++;
+        return { q, idx, status, userSel: state.userAnswers[idx] || [] };
+      });
+
+      const pct = qs.length ? Math.round((correctCount / qs.length) * 100) : 0;
+      const passed = pct >= 68;
+      const lvlIdx = ch.levels.findIndex(l => l.id === state.activeLevelId);
+      const nextLevelId = (lvlIdx >= 0 && lvlIdx < ch.levels.length - 1) ? ch.levels[lvlIdx + 1].id : null;
+      const hasRetryable = (wrongCount + unansweredCount) > 0;
+
+      const filtered = evaluated.filter(item => {
+        if (state.reviewFilter === 'all') return true;
+        return item.status === state.reviewFilter;
+      });
+
+      const allOpen = qs.every((_, i) => state.openAccordions[i]);
+
+      const accordionItemsHtml = filtered.length === 0
+        ? `<div class="bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 rounded-2xl p-8 text-center text-sm text-slate-500 dark:text-slate-400">Bu filtr üzrə sual yoxdur.</div>`
+        : filtered.map(({ q, idx, status, userSel }) => {
+            const isOpen = !!state.openAccordions[idx];
+            const userLetters = userSel.length ? userSel.map(i => letters[i]).join(', ') : '—';
+            const correctLetters = q.correct.map(i => letters[i]).join(', ');
+
+            const statusBadge = status === 'correct'
+              ? '<span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">Düz</span>'
+              : status === 'wrong'
+                ? '<span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-rose-50 text-rose-700 dark:bg-rose-950/60 dark:text-rose-300 border border-rose-200 dark:border-rose-800">Səhv</span>'
+                : '<span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-400 border border-slate-200 dark:border-slate-700">Cavabsız</span>';
+
+            const optionBreakdownHtml = q.options.map((opt, optIdx) => {
+              const isCorr = q.correct.includes(optIdx);
+              const isUserPicked = userSel.includes(optIdx);
+              const expl = q.optionExplanations[optIdx] || '';
+              let letterCls = 'text-slate-500 dark:text-slate-400';
+              if (isCorr) letterCls = 'text-emerald-600 dark:text-emerald-400';
+              else if (isUserPicked && !isCorr) letterCls = 'text-rose-600 dark:text-rose-400';
+
+              return `
+                <div class="text-xs leading-relaxed flex gap-2">
+                  <span class="font-bold shrink-0 ${letterCls}">${letters[optIdx]})</span>
+                  <div class="text-slate-700 dark:text-slate-300">
+                    ${isUserPicked && !isCorr ? '<span class="inline-block mr-1 px-1.5 py-0.2 rounded bg-rose-100 dark:bg-rose-950 text-rose-700 dark:text-rose-300 text-[10px] font-semibold">Sənin seçimin</span>' : ''}
+                    ${escapeHtml(expl)}
+                  </div>
+                </div>
+              `;
+            }).join('');
+
+            return `
+              <div class="bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 rounded-2xl overflow-hidden shadow-[0_1px_2px_rgba(15,23,42,0.03)]">
+                <!-- Accordion Header -->
+                <button onclick="toggleAccordion(${idx})" class="w-full px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-left hover:bg-slate-50/80 dark:hover:bg-slate-800/40 transition-colors">
+                  <div class="flex items-center gap-3 min-w-0">
+                    <span class="w-7 h-7 rounded-lg text-xs font-bold flex items-center justify-center shrink-0 ${status === 'correct' ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300' : status === 'wrong' ? 'bg-rose-100 text-rose-800 dark:bg-rose-950 dark:text-rose-300' : 'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-400'}">${idx + 1}</span>
+                    ${statusBadge}
+                    <span class="text-sm font-medium text-slate-800 dark:text-slate-200 truncate">${escapeHtml(q.prompt)}</span>
+                  </div>
+                  <div class="flex items-center gap-4 shrink-0 self-end sm:self-center">
+                    <div class="text-xs text-slate-500 dark:text-slate-400">
+                      Sənin: <strong class="text-slate-800 dark:text-slate-200">${userLetters}</strong>
+                      <span class="mx-1.5 text-slate-300 dark:text-slate-700">|</span>
+                      Düz: <strong class="text-emerald-600 dark:text-emerald-400">${correctLetters}</strong>
+                    </div>
+                    <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">
+                      <span id="acc-label-${idx}">${isOpen ? 'Bağla' : 'İzahı aç'}</span>
+                      <svg id="acc-icon-${idx}" class="w-3.5 h-3.5 transition-transform duration-200" style="transform: rotate(${isOpen ? '180deg' : '0deg'})" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5"/></svg>
+                    </span>
+                  </div>
+                </button>
+
+                <!-- Sliding Accordion Content -->
+                <div id="acc-content-${idx}" class="accordion-content ${isOpen ? 'open' : ''}">
+                  <div class="accordion-inner">
+                    <div class="px-5 pb-5 pt-2 border-t border-slate-100 dark:border-slate-800 space-y-4">
+                      <!-- Full Question & Code -->
+                      <div>
+                        <p class="text-sm font-semibold text-slate-900 dark:text-white">${escapeHtml(q.prompt)}</p>
+                        ${q.code ? `
+                          <div class="mt-3 rounded-xl bg-slate-50 dark:bg-[#0B1120] border border-slate-200 dark:border-slate-800 p-3.5 overflow-x-auto code-block">
+                            ${highlightJava(q.code)}
+                          </div>
+                        ` : ''}
+                      </div>
+
+                      <!-- 2-Column Explanation Panel (Matches Reference) -->
+                      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 pt-3 border-t border-slate-100 dark:border-slate-800">
+                        <div class="lg:col-span-6 space-y-2">
+                          <div class="inline-flex items-center gap-1.5 text-sm font-bold text-emerald-600 dark:text-emerald-400">
+                            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.857-9.809a.75.75 0 00-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 10-1.06 1.061l2.5 2.5a.75.75 0 001.137-.089l4-5.5z" clip-rule="evenodd"/></svg>
+                            <span>Düz cavab: ${correctLetters}</span>
+                          </div>
+                          <p class="text-xs sm:text-[13px] text-slate-700 dark:text-slate-300 leading-relaxed">${escapeHtml(q.explanation)}</p>
+                        </div>
+
+                        <div class="lg:col-span-6 lg:border-l lg:border-slate-200 dark:lg:border-slate-800 lg:pl-5 space-y-2.5">
+                          <div class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Variantların izahı</div>
+                          <div class="space-y-2">
+                            ${optionBreakdownHtml}
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            `;
+          }).join('');
+
+      return `
+        <div class="space-y-6">
+          <!-- Score Summary Banner -->
+          <div class="bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 rounded-2xl p-6 shadow-[0_1px_3px_rgba(15,23,42,0.03)]">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
+              <div class="flex items-center gap-5">
+                <div class="w-20 h-20 rounded-2xl flex flex-col items-center justify-center shrink-0 border-2 ${passed ? 'bg-emerald-50 border-emerald-200 text-emerald-700 dark:bg-emerald-950/40 dark:border-emerald-800 dark:text-emerald-300' : 'bg-rose-50 border-rose-200 text-rose-700 dark:bg-rose-950/40 dark:border-rose-800 dark:text-rose-300'}">
+                  <span class="text-2xl font-bold leading-none">${pct}%</span>
+                  <span class="text-[11px] font-semibold mt-1">${correctCount} / ${qs.length}</span>
+                </div>
+                <div>
+                  <div class="flex items-center gap-2.5 flex-wrap">
+                    <span class="px-2.5 py-0.5 rounded-lg text-xs font-bold bg-navy-900 dark:bg-blue-600 text-white">Level ${state.activeLevelId}</span>
+                    <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold ${passed ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300' : 'bg-rose-100 text-rose-800 dark:bg-rose-950 dark:text-rose-300'}">
+                      ${passed ? 'Keçdiniz (≥ 68%)' : 'Təkrar lazımdır (< 68%)'}
+                    </span>
+                  </div>
+                  <div class="mt-2.5 flex flex-wrap items-center gap-4 text-xs sm:text-sm text-slate-600 dark:text-slate-400">
+                    <span>Düz: <strong class="text-emerald-600 dark:text-emerald-400">${correctCount}</strong></span>
+                    <span>Səhv: <strong class="text-rose-600 dark:text-rose-400">${wrongCount}</strong></span>
+                    <span>Cavabsız: <strong class="text-slate-800 dark:text-slate-200">${unansweredCount}</strong></span>
+                    <span>Vaxt: <strong class="font-mono text-slate-800 dark:text-slate-200">${formatTime(state.secondsElapsed)}</strong></span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-2.5">
+                ${hasRetryable ? `<button onclick="retryWrongQuestions()" class="px-4 py-2.5 rounded-xl text-sm font-semibold bg-rose-50 dark:bg-rose-950/50 border border-rose-200 dark:border-rose-800 text-rose-700 dark:text-rose-300 hover:bg-rose-100 dark:hover:bg-rose-900/60 transition-colors">Səhvləri Yenidən İşlə (${wrongCount + unansweredCount})</button>` : ''}
+                <button onclick="startExam(${state.activeLevelId}, '${state.activeChapterId}')" class="px-4 py-2.5 rounded-xl text-sm font-semibold border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors">Yenidən İşlə</button>
+                ${nextLevelId ? `<button onclick="startExam(${nextLevelId}, '${state.activeChapterId}')" class="px-4 py-2.5 rounded-xl text-sm font-semibold bg-navy-900 dark:bg-blue-600 text-white hover:opacity-90 transition-opacity">Növbəti Level →</button>` : ''}
+                <button onclick="navigateTo('home')" class="px-4 py-2.5 rounded-xl text-sm font-medium text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white">Ana Səhifə</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Review Filter Bar & Accordions -->
+          <div class="space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div class="flex flex-wrap items-center gap-1.5 bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 p-1 rounded-xl">
+                ${[
+                  { key: 'all', label: `Hamısı (${qs.length})` },
+                  { key: 'wrong', label: `Səhvlər (${wrongCount})` },
+                  { key: 'correct', label: `Düzlər (${correctCount})` },
+                  { key: 'unanswered', label: `Cavabsız (${unansweredCount})` }
+                ].map(tab => `
+                  <button onclick="setReviewFilter('${tab.key}')" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors ${state.reviewFilter === tab.key ? 'bg-navy-900 dark:bg-blue-600 text-white' : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'}">
+                    ${tab.label}
+                  </button>
+                `).join('')}
+              </div>
+
+              <button onclick="toggleAllAccordions(${!allOpen})" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors">
+                ${allOpen ? 'Bütün izahları bağla' : 'Bütün izahları aç'}
+              </button>
+            </div>
+
+            <div class="space-y-3">
+              ${accordionItemsHtml}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function computeStreaks() {
+      let currentStreak = 0;
+      let checkOffset = 0;
+      const todaySolved = (dailyActivity[getTodayKey()] && dailyActivity[getTodayKey()].solved) || 0;
+      if (todaySolved === 0) checkOffset = 1; // Allow streak to continue if user hasn't studied yet today
+      while (true) {
+        const key = getDateKeyOffset(checkOffset);
+        if (dailyActivity[key] && dailyActivity[key].solved > 0) {
+          currentStreak++;
+          checkOffset++;
+        } else {
+          break;
+        }
+      }
+      // Best streak from all recorded dates
+      const activeDates = Object.keys(dailyActivity).filter(k => dailyActivity[k].solved > 0).sort();
+      let bestStreak = 0, run = 0, prevTime = null;
+      activeDates.forEach(dateStr => {
+        const t = new Date(dateStr + 'T00:00:00').getTime();
+        if (prevTime !== null && Math.round((t - prevTime) / 86400000) === 1) run++;
+        else run = 1;
+        if (run > bestStreak) bestStreak = run;
+        prevTime = t;
+      });
+      return { currentStreak, bestStreak: Math.max(bestStreak, currentStreak) };
+    }
+
+    function renderStats() {
+      const allDays = Object.values(dailyActivity);
+      const totalSolved = allDays.reduce((s, d) => s + (d.solved || 0), 0);
+      const totalCorrect = allDays.reduce((s, d) => s + (d.correct || 0), 0);
+      const totalTimeSec = allDays.reduce((s, d) => s + (d.timeSec || 0), 0);
+      const overallAcc = totalSolved ? Math.round((totalCorrect / totalSolved) * 100) : 0;
+      const avgSecPerQ = totalSolved ? Math.round(totalTimeSec / totalSolved) : 0;
+      const todaySolved = (dailyActivity[getTodayKey()] && dailyActivity[getTodayKey()].solved) || 0;
+      const goalPct = Math.min(100, Math.round((todaySolved / settings.dailyGoal) * 100));
+      const { currentStreak, bestStreak } = computeStreaks();
+
+      // Last 14 days bar chart data
+      const last14 = [];
+      let max14 = 1;
+      for (let i = 13; i >= 0; i--) {
+        const key = getDateKeyOffset(i);
+        const rec = dailyActivity[key] || { solved: 0, correct: 0 };
+        if (rec.solved > max14) max14 = rec.solved;
+        last14.push({ key, label: key.slice(5), solved: rec.solved, acc: rec.solved ? Math.round((rec.correct / rec.solved) * 100) : 0 });
+      }
+
+      const barChartHtml = last14.map(d => {
+        const hPct = Math.max(4, Math.round((d.solved / max14) * 100));
+        return `
+          <div class="flex-1 flex flex-col items-center gap-1.5 group relative">
+            <div class="opacity-0 group-hover:opacity-100 pointer-events-none transition-opacity absolute -top-11 z-10 whitespace-nowrap bg-slate-900 text-white text-[10px] px-2 py-1 rounded-lg shadow-lg">
+              ${d.key}: <strong>${d.solved} sual</strong> (${d.acc}%)
+            </div>
+            <div class="w-full h-28 flex items-end justify-center">
+              <div class="w-full max-w-[22px] rounded-t-md transition-all ${d.solved > 0 ? 'bg-blue-600 dark:bg-blue-500 group-hover:bg-blue-700' : 'bg-slate-100 dark:bg-slate-800'}" style="height: ${d.solved > 0 ? hPct : 6}%"></div>
+            </div>
+            <span class="text-[10px] text-slate-400 font-mono">${d.label.slice(3)}</span>
+          </div>
+        `;
+      }).join('');
+
+      // 28-Day Heatmap
+      const heatmapCells = [];
+      for (let i = 27; i >= 0; i--) {
+        const key = getDateKeyOffset(i);
+        const solved = (dailyActivity[key] && dailyActivity[key].solved) || 0;
+        let bg = 'bg-slate-100 dark:bg-slate-800/80';
+        if (solved >= 20) bg = 'bg-emerald-600 dark:bg-emerald-500';
+        else if (solved >= 10) bg = 'bg-emerald-400 dark:bg-emerald-600';
+        else if (solved > 0) bg = 'bg-emerald-200 dark:bg-emerald-800';
+        heatmapCells.push(`<div title="${key}: ${solved} sual" class="aspect-square rounded-md ${bg} border border-slate-200/40 dark:border-slate-700/40"></div>`);
+      }
+
+      // Weak topics
+      const topicEntries = Object.entries(topicStats)
+        .map(([name, s]) => ({ name, solved: s.solved, acc: s.solved ? Math.round((s.correct / s.solved) * 100) : 0 }))
+        .sort((a, b) => a.acc - b.acc);
+
+      const topicsHtml = topicEntries.length === 0
+        ? `<p class="text-xs text-slate-500 dark:text-slate-400 py-3">Mövzu analizi üçün ən azı bir imtahan tamamlayın.</p>`
+        : topicEntries.map(t => `
+            <div class="space-y-1">
+              <div class="flex items-center justify-between text-xs">
+                <span class="font-semibold text-slate-800 dark:text-slate-200">${escapeHtml(t.name)} <span class="font-normal text-slate-400">(${t.solved} sual)</span></span>
+                <span class="font-bold ${t.acc >= 70 ? 'text-emerald-600 dark:text-emerald-400' : t.acc >= 50 ? 'text-amber-600 dark:text-amber-400' : 'text-rose-600 dark:text-rose-400'}">${t.acc}%</span>
+              </div>
+              <div class="w-full h-2 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
+                <div class="h-full rounded-full ${t.acc >= 70 ? 'bg-emerald-500' : t.acc >= 50 ? 'bg-amber-500' : 'bg-rose-500'}" style="width: ${t.acc}%"></div>
+              </div>
+            </div>
+          `).join('');
+
+      const historyRows = history.length === 0
+        ? `<tr><td colspan="5" class="py-8 text-center text-sm text-slate-500 dark:text-slate-400">Hələ heç bir imtahan tamamlanmayıb.</td></tr>`
+        : history.slice(0, 15).map(h => `
+            <tr class="border-b border-slate-100 dark:border-slate-800 last:border-0 text-sm">
+              <td class="py-3 font-semibold text-slate-900 dark:text-white">Level ${h.levelId} <span class="text-xs font-normal text-slate-400 block sm:inline">${escapeHtml(h.chapterTitle || 'Ch 9')}</span></td>
+              <td class="py-3 text-slate-600 dark:text-slate-300">${h.score} / ${h.total} (${h.pct}%)</td>
+              <td class="py-3">
+                <span class="px-2 py-0.5 rounded-full text-xs font-semibold ${h.passed ? 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300' : 'bg-rose-50 text-rose-700 dark:bg-rose-950 dark:text-rose-300'}">${h.passed ? 'Keçdi' : 'Kəsildi'}</span>
+              </td>
+              <td class="py-3 font-mono text-xs text-slate-500 dark:text-slate-400">${formatTime(h.timeSpentSec)}</td>
+              <td class="py-3 text-xs text-slate-500 dark:text-slate-400">${h.date}</td>
+            </tr>
+          `).join('');
+
+      return `
+        <div class="space-y-6">
+          <!-- Top 4 KPI Cards -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 rounded-2xl p-5">
+              <div class="text-xs font-medium text-slate-500 dark:text-slate-400">Bugünkü Hədəf</div>
+              <div class="mt-2 text-2xl font-bold text-slate-900 dark:text-white">${todaySolved} / ${settings.dailyGoal}</div>
+              <div class="mt-2.5 w-full h-1.5 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
+                <div class="h-full rounded-full ${goalPct >= 100 ? 'bg-emerald-500' : 'bg-blue-600'}" style="width: ${goalPct}%"></div>
+              </div>
+            </div>
+            <div class="bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 rounded-2xl p-5">
+              <div class="text-xs font-medium text-slate-500 dark:text-slate-400">Ardıcıl Günlər (Streak)</div>
+              <div class="mt-2 text-2xl font-bold text-amber-600 dark:text-amber-400">${currentStreak} gün</div>
+              <div class="mt-1 text-xs text-slate-500 dark:text-slate-400">Ən yaxşı seriya: ${bestStreak} gün</div>
+            </div>
+            <div class="bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 rounded-2xl p-5">
+              <div class="text-xs font-medium text-slate-500 dark:text-slate-400">Ümumi Dəqiqlik</div>
+              <div class="mt-2 text-2xl font-bold text-emerald-600 dark:text-emerald-400">${overallAcc}%</div>
+              <div class="mt-1 text-xs text-slate-500 dark:text-slate-400">Cəmi ${totalSolved} sual işlənib</div>
+            </div>
+            <div class="bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 rounded-2xl p-5">
+              <div class="text-xs font-medium text-slate-500 dark:text-slate-400">Orta Sürət</div>
+              <div class="mt-2 text-2xl font-bold text-slate-900 dark:text-white">${avgSecPerQ} san/sual</div>
+              <div class="mt-1 text-xs text-slate-500 dark:text-slate-400">Ümumi vaxt: ${formatTime(totalTimeSec)}</div>
+            </div>
+          </div>
+
+          <!-- 14-Day Bar Chart + 28-Day Heatmap -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+            <div class="lg:col-span-8 bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 rounded-2xl p-5">
+              <div class="flex items-center justify-between mb-4">
+                <h3 class="text-sm font-bold text-slate-900 dark:text-white">Son 14 Gün (Həll olunan suallar)</h3>
+                <span class="text-xs text-slate-400">Üstünə gəlin</span>
+              </div>
+              <div class="flex items-end gap-1.5 pt-4">
+                ${barChartHtml}
+              </div>
+            </div>
+
+            <div class="lg:col-span-4 bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 rounded-2xl p-5 flex flex-col justify-between">
+              <div>
+                <h3 class="text-sm font-bold text-slate-900 dark:text-white mb-1">28 Günlük Aktivlik</h3>
+                <p class="text-xs text-slate-500 dark:text-slate-400 mb-4">Gündəlik məşq davamlılığı</p>
+                <div class="grid grid-cols-7 gap-1.5">
+                  ${heatmapCells.join('')}
+                </div>
+              </div>
+              <div class="mt-4 flex items-center justify-end gap-1.5 text-[10px] text-slate-400">
+                <span>Az</span>
+                <span class="w-3 h-3 rounded bg-slate-100 dark:bg-slate-800"></span>
+                <span class="w-3 h-3 rounded bg-emerald-200 dark:bg-emerald-800"></span>
+                <span class="w-3 h-3 rounded bg-emerald-400 dark:bg-emerald-600"></span>
+                <span class="w-3 h-3 rounded bg-emerald-600 dark:bg-emerald-500"></span>
+                <span>Çox</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Weak Topics / Mastery -->
+          <div class="bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 rounded-2xl p-5">
+            <h3 class="text-sm font-bold text-slate-900 dark:text-white mb-4">Mövzu üzrə Dəqiqlik (Zəifdən güclüyə)</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              ${topicsHtml}
+            </div>
+          </div>
+
+          <!-- History Log -->
+          <div class="bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 rounded-2xl p-5">
+            <div class="flex items-center justify-between mb-4">
+              <h3 class="text-sm font-bold text-slate-900 dark:text-white">Son İmtahan Tarixçəsi</h3>
+              ${history.length ? `<button onclick="confirmResetStats()" class="text-xs font-semibold text-rose-600 hover:text-rose-700">Statistikanı sıfırla</button>` : ''}
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left">
+                <thead>
+                  <tr class="border-b border-slate-200 dark:border-slate-800 text-xs uppercase text-slate-400">
+                    <th class="pb-2.5 font-semibold">Level / Fəsil</th>
+                    <th class="pb-2.5 font-semibold">Nəticə</th>
+                    <th class="pb-2.5 font-semibold">Status</th>
+                    <th class="pb-2.5 font-semibold">Vaxt</th>
+                    <th class="pb-2.5 font-semibold">Tarix</th>
+                  </tr>
+                </thead>
+                <tbody>${historyRows}</tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function confirmResetStats() {
+      showModal({
+        title: 'Statistikanı sıfırlamaq istəyirsiniz?',
+        body: 'Bütün imtahan tarixçəniz, günlük aktivlik qrafiki və mövzu statistikalarınız silinəcək.',
+        actions: [
+          { label: 'Ləğv et', className: 'px-4 py-2 rounded-xl text-sm font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200' },
+          { label: 'Sıfırla', className: 'px-4 py-2 rounded-xl text-sm font-semibold bg-rose-600 text-white', onClick: () => { history = []; dailyActivity = {}; topicStats = {}; saveStorage(); render(); } }
+        ]
+      });
+    }
+
+    // =========================================================================
+    // 6. SUAL BAZASI (JSON IMPORT / EXPORT & PC <-> PHONE BACKUP)
+    // =========================================================================
+    const JSON_TEMPLATE = JSON.stringify({
+      id: "ch10",
+      title: "Chapter 10 — Streams",
+      description: "Stream pipeline, Collectors, Optional",
+      levels: [
+        { id: 1, title: "Streams Basics", subtitle: "map, filter, flatMap", tag: "Streams Core" }
+      ],
+      questions: [
+        {
+          id: 1,
+          level: 1,
+          multi: false,
+          prompt: "What is the output of Stream.of(1, 2, 3).count()?",
+          code: "System.out.println(Stream.of(1, 2, 3).count());",
+          options: ["2", "3", "4", "Does not compile"],
+          correct: [1],
+          explanation: "count() terminal əməliyyatı stream-dəki element sayını (3) qaytarır.",
+          optionExplanations: [
+            "Yanlışdır — 3 element var.",
+            "Doğrudur — 1, 2, 3 olmaqla 3 element sayılır.",
+            "Yanlışdır — 3 element var.",
+            "Yanlışdır — Kod tam kompilyasiya olunur."
+          ]
+        }
+      ]
+    }, null, 2);
+
+    function renderDatabase() {
+      const statusHtml = state.importStatus ? `
+        <div class="p-3.5 rounded-xl text-xs sm:text-sm font-medium border ${state.importStatus.type === 'success'
+          ? 'bg-emerald-50 border-emerald-200 text-emerald-800 dark:bg-emerald-950/50 dark:border-emerald-800 dark:text-emerald-300'
+          : 'bg-rose-50 border-rose-200 text-rose-800 dark:bg-rose-950/50 dark:border-rose-800 dark:text-rose-300'}">
+          ${escapeHtml(state.importStatus.text)}
+        </div>
+      ` : '';
+
+      const customListHtml = customChapters.length === 0
+        ? `<p class="text-xs text-slate-500 dark:text-slate-400">Hələ əlavə edilmiş fəsil yoxdur. Yuxarıdan JSON faylı yükləyə və ya yapışdıra bilərsiniz.</p>`
+        : customChapters.map(ch => `
+            <div class="flex items-center justify-between gap-3 py-3 border-b border-slate-100 dark:border-slate-800 last:border-0">
+              <div>
+                <div class="text-sm font-semibold text-slate-900 dark:text-white">${escapeHtml(ch.title)}</div>
+                <div class="text-xs text-slate-500 dark:text-slate-400">${ch.levels.length} Level • ${ch.questions.length} sual</div>
+              </div>
+              <button onclick="deleteCustomChapter('${ch.id}')" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/40">Sil</button>
+            </div>
+          `).join('');
+
+      return `
+        <div class="space-y-6 max-w-4xl">
+          ${statusHtml}
+
+          <!-- Import New Chapter JSON -->
+          <div class="bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 rounded-2xl p-5 sm:p-6 space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div>
+                <h2 class="text-base font-bold text-slate-900 dark:text-white">Yeni Fəsil / Sual Əlavə Et (JSON)</h2>
+                <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Yeni fəsil üçün .json fayl seçin və ya JSON kodunu birbaşa aşağıya yapışdırın.</p>
+              </div>
+              <button onclick="copyJsonTemplate()" class="self-start sm:self-auto px-3 py-1.5 rounded-xl text-xs font-semibold border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800">
+                Şablonu Kopyala
+              </button>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-3">
+              <label class="cursor-pointer inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5m-13.5-9L12 3m0 0l4.5 4.5M12 3v13.5"/></svg>
+                <span>.json Fayl Seç</span>
+                <input type="file" accept=".json,application/json" onchange="handleChapterFileUpload(event)" class="hidden" />
+              </label>
+              <span class="text-xs text-slate-400">və ya aşağıya yapışdırın:</span>
+            </div>
+
+            <textarea id="json-import-input" rows="7" placeholder='{ "id": "ch10", "title": "Chapter 10 — Streams", "levels": [...], "questions": [...] }' class="w-full p-3.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-[#0B1120] text-xs font-mono text-slate-800 dark:text-slate-200 focus:outline-none focus:border-blue-500"></textarea>
+
+            <div class="flex justify-end">
+              <button onclick="importChapterFromTextarea()" class="px-5 py-2.5 rounded-xl text-sm font-semibold bg-navy-900 dark:bg-blue-600 text-white hover:opacity-90 transition-opacity">
+                Fəsli Əlavə Et
+              </button>
+            </div>
+          </div>
+
+          <!-- Custom Chapters List -->
+          <div class="bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 rounded-2xl p-5">
+            <h3 class="text-sm font-bold text-slate-900 dark:text-white mb-3">Əlavə Edilmiş Fəsillər (${customChapters.length})</h3>
+            <div>${customListHtml}</div>
+          </div>
+
+          <!-- Full Backup & Restore (PC <-> Phone Sync) -->
+          <div class="bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 rounded-2xl p-5 sm:p-6 space-y-4">
+            <div>
+              <h3 class="text-base font-bold text-slate-900 dark:text-white">Tam Yedək və Bərpa (PC ↔ Telefon Sinxronizasiya)</h3>
+              <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Bütün statistikanızı, günlük qrafikinizi və əlavə etdiyiniz fəsilləri tək faylda yükləyib digər cihazda bərpa edə bilərsiniz.</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-3">
+              <button onclick="exportFullBackup()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-navy-900 dark:bg-blue-600 text-white hover:opacity-90">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3"/></svg>
+                <span>Tam Yedək Yüklə (.json)</span>
+              </button>
+              <label class="cursor-pointer inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5m-13.5-9L12 3m0 0l4.5 4.5M12 3v13.5"/></svg>
+                <span>Yedəyi Bərpa Et (.json)</span>
+                <input type="file" accept=".json,application/json" onchange="handleBackupRestore(event)" class="hidden" />
+              </label>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function copyJsonTemplate() {
+      const ta = document.createElement('textarea');
+      ta.value = JSON_TEMPLATE;
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        state.importStatus = { type: 'success', text: 'JSON şablonu buferə kopyalandı.' };
+      } catch (e) {
+        state.importStatus = { type: 'error', text: 'Kopyalama zamanı xəta baş verdi.' };
+      }
+      document.body.removeChild(ta);
+      render();
+    }
+
+    function validateAndAddChapter(rawText) {
+      try {
+        const obj = JSON.parse(rawText);
+        if (!obj || typeof obj !== 'object') throw new Error('JSON obyekt formatında olmalıdır.');
+        if (!obj.id || !obj.title) throw new Error('"id" və "title" sahələri mütləqdir.');
+        if (!Array.isArray(obj.levels) || obj.levels.length === 0) throw new Error('"levels" massivi boş ola bilməz.');
+        if (!Array.isArray(obj.questions) || obj.questions.length === 0) throw new Error('"questions" massivi boş ola bilməz.');
+
+        const existingIdx = customChapters.findIndex(c => c.id === obj.id);
+        if (existingIdx >= 0) customChapters[existingIdx] = obj;
+        else customChapters.push(obj);
+
+        saveStorage();
+        state.importStatus = { type: 'success', text: `"${obj.title}" uğurla əlavə edildi (${obj.questions.length} sual). Ana Səhifədən seçib işləyə bilərsiniz.` };
+      } catch (err) {
+        state.importStatus = { type: 'error', text: 'JSON xətası: ' + err.message };
+      }
+      render();
+    }
+
+    function importChapterFromTextarea() {
+      const el = document.getElementById('json-import-input');
+      if (!el || !el.value.trim()) {
+        state.importStatus = { type: 'error', text: 'Zəhmət olmasa JSON mətnini daxil edin.' };
+        render();
+        return;
+      }
+      validateAndAddChapter(el.value.trim());
+    }
+
+    function handleChapterFileUpload(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = e => validateAndAddChapter(e.target.result);
+      reader.readAsText(file);
+    }
+
+    function deleteCustomChapter(chId) {
+      customChapters = customChapters.filter(c => c.id !== chId);
+      if (state.activeChapterId === chId) state.activeChapterId = 'ch9';
+      saveStorage();
+      state.importStatus = { type: 'success', text: 'Fəsil silindi.' };
+      render();
+    }
+
+    function exportFullBackup() {
+      const payload = JSON.stringify({ settings, history, dailyActivity, topicStats, customChapters }, null, 2);
+      const blob = new Blob([payload], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `ocp-backup-${getTodayKey()}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function handleBackupRestore(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = e => {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          if (parsed.settings) settings = { ...settings, ...parsed.settings };
+          if (Array.isArray(parsed.history)) history = parsed.history;
+          if (parsed.dailyActivity) dailyActivity = parsed.dailyActivity;
+          if (parsed.topicStats) topicStats = parsed.topicStats;
+          if (Array.isArray(parsed.customChapters)) customChapters = parsed.customChapters;
+          applyTheme();
+          saveStorage();
+          state.importStatus = { type: 'success', text: 'Tam yedək uğurla bərpa edildi!' };
+        } catch (err) {
+          state.importStatus = { type: 'error', text: 'Yedək faylı düzgün deyil: ' + err.message };
+        }
+        render();
+      };
+      reader.readAsText(file);
+    }
+
+    function renderSettings() {
+      return `
+        <div class="max-w-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 rounded-2xl p-6 space-y-6">
+          <h2 class="text-lg font-bold text-slate-900 dark:text-white">Parametrlər</h2>
+
+          <div class="flex items-center justify-between gap-4 pb-5 border-b border-slate-100 dark:border-slate-800">
+            <div>
+              <div class="text-sm font-semibold text-slate-900 dark:text-white">Qaranlıq Tema (Dark Mode)</div>
+              <div class="text-xs text-slate-500 dark:text-slate-400">Gecə işləyərkən göz yorğunluğunu azaldır.</div>
+            </div>
+            <button onclick="toggleTheme()" class="px-4 py-2 rounded-xl text-xs font-semibold border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-800 dark:text-slate-200">
+              ${settings.darkMode ? 'Aktivdir' : 'Deaktivdir'}
+            </button>
+          </div>
+
+          <div class="flex items-center justify-between gap-4 pb-5 border-b border-slate-100 dark:border-slate-800">
+            <div>
+              <div class="text-sm font-semibold text-slate-900 dark:text-white">Kod bloklarında sətir nömrələri</div>
+              <div class="text-xs text-slate-500 dark:text-slate-400">Java kod nümunələrinin solunda sətir nömrələrini göstər.</div>
+            </div>
+            <button onclick="toggleLineNumbers()" class="px-4 py-2 rounded-xl text-xs font-semibold border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-800 dark:text-slate-200">
+              ${settings.showLineNumbers ? 'Göstər' : 'Gizlət'}
+            </button>
+          </div>
+
+          <div class="flex items-center justify-between gap-4 pb-5 border-b border-slate-100 dark:border-slate-800">
+            <div>
+              <div class="text-sm font-semibold text-slate-900 dark:text-white">Günlük Sual Hədəfi</div>
+              <div class="text-xs text-slate-500 dark:text-slate-400">Hər gün həll etmək istədiyiniz sual sayı.</div>
+            </div>
+            <select onchange="updateDailyGoal(Number(this.value))" class="px-3 py-2 rounded-xl text-sm border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-200">
+              ${[10, 20, 30, 50].map(v => `<option value="${v}" ${settings.dailyGoal === v ? 'selected' : ''}>${v} sual / gün</option>`).join('')}
+            </select>
+          </div>
+
+          <div class="flex items-center justify-between gap-4">
+            <div>
+              <div class="text-sm font-semibold text-slate-900 dark:text-white">Standart İmtahan Müddəti</div>
+              <div class="text-xs text-slate-500 dark:text-slate-400">Ana səhifədə avtomatik seçilən müddət.</div>
+            </div>
+            <select onchange="updateDefaultDuration(Number(this.value))" class="px-3 py-2 rounded-xl text-sm border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-200">
+              ${[10, 15, 20, 30, 0].map(v => `<option value="${v}" ${settings.defaultDuration === v ? 'selected' : ''}>${v === 0 ? 'Limitsiz' : v + ' dəqiqə'}</option>`).join('')}
+            </select>
+          </div>
+        </div>
+      `;
+    }
+
+    function updateDailyGoal(val) {
+      settings.dailyGoal = val;
+      saveStorage();
+      render();
+    }
+
+    function updateDefaultDuration(mins) {
+      settings.defaultDuration = mins;
+      state.selectedDuration = mins;
+      saveStorage();
+      render();
+    }
+
+    function toggleLineNumbers() {
+      settings.showLineNumbers = !settings.showLineNumbers;
+      saveStorage();
+      render();
+    }
+
+    function renderAbout() {
+      return `
+        <div class="max-w-3xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 rounded-2xl p-6 space-y-5">
+          <div>
+            <h2 class="text-lg font-bold text-slate-900 dark:text-white">OCP Java SE 21 (1Z0-830) — Chapter 9 Haqqında</h2>
+            <p class="mt-2 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+              Bu platforma Oracle Certified Professional: Java SE 21 Developer (1Z0-830) imtahanının ən çox tələ qurulan mövzularından biri olan <strong>Chapter 9: Collections and Generics</strong> bölməsini praktiki məşq etmək üçün hazırlanıb.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+            <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200/70 dark:border-slate-700">
+              <div class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Keçid Balı</div>
+              <div class="mt-1 text-base font-bold text-slate-900 dark:text-white">68% (ən azı 7 / 10 sual)</div>
+            </div>
+            <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200/70 dark:border-slate-700">
+              <div class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Sualların Strukturu</div>
+              <div class="mt-1 text-base font-bold text-slate-900 dark:text-white">5 Level × 10 Sual = 50 Sual</div>
+            </div>
+          </div>
+
+          <div class="space-y-2.5 pt-2">
+            <h3 class="text-sm font-bold text-slate-900 dark:text-white">İmtahanda ən vacib 4 qayda:</h3>
+            <ul class="list-disc pl-5 space-y-1.5 text-sm text-slate-600 dark:text-slate-300">
+              <li><strong>Compile error vs Runtime exception:</strong> <code class="font-mono text-xs bg-slate-100 dark:bg-slate-800 px-1 py-0.5 rounded">List.of()</code>, <code class="font-mono text-xs bg-slate-100 dark:bg-slate-800 px-1 py-0.5 rounded">Arrays.asList()</code> və <code class="font-mono text-xs bg-slate-100 dark:bg-slate-800 px-1 py-0.5 rounded">TreeSet.addFirst()</code> icazəsiz çağırışlarda heç vaxt compile error vermir — runtime-da <code class="font-mono text-xs">UnsupportedOperationException</code> atır.</li>
+              <li><strong>TreeSet vs Collections.sort:</strong> <code class="font-mono text-xs">Comparable</code> olmayan sinif <code class="font-mono text-xs">Collections.sort()</code>-da compile error verir, <code class="font-mono text-xs">TreeSet</code>-də isə runtime-da <code class="font-mono text-xs">ClassCastException</code> atır.</li>
+              <li><strong>Map.merge():</strong> Açarın dəyəri <code class="font-mono text-xs">null</code>-dırsa mapper çağırılmır; mapper özü <code class="font-mono text-xs">null</code> qaytararsa, açar xəritədən silinir.</li>
+              <li><strong>Generics:</strong> Diamond <code class="font-mono text-xs">&lt;&gt;</code> yalnız sağ tərəfdə, wildcard <code class="font-mono text-xs">?</code> isə yalnız sol tərəfdə/parametrdə yazıla bilər.</li>
+            </ul>
+          </div>
+        </div>
+      `;
+    }
+
+    // Initialize app on load
+    window.addEventListener('DOMContentLoaded', () => {
+      loadStorage();
+      render();
+    });
+  </script>
+</body>
+</html>
